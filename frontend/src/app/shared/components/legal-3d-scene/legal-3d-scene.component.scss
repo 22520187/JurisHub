@@ -1,0 +1,87 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.legal-3d-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  overflow: visible;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &.variant-auth {
+    min-height: 360px;
+  }
+}
+
+.ambient-halo {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(64px);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.5s ease;
+
+  &.halo-emerald {
+    width: 68%;
+    height: 68%;
+    top: 14%;
+    left: 12%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, rgba(6, 95, 86, 0.06) 58%, transparent 78%);
+    animation: jhPulseGlow 7s ease-in-out infinite;
+  }
+
+  &.halo-gold {
+    width: 55%;
+    height: 55%;
+    bottom: 10%;
+    right: 10%;
+    background: radial-gradient(circle, rgba(207, 160, 67, 0.22) 0%, rgba(207, 160, 67, 0.05) 60%, transparent 80%);
+    animation: jhPulseGlow 9s ease-in-out infinite reverse;
+  }
+}
+
+.webgl-canvas {
+  position: relative;
+  z-index: 1;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  outline: none;
+}
+
+.webgl-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  .fallback-emblem {
+    width: 110px;
+    height: 110px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #065f56, #0d9488);
+    color: #ffffff;
+    font-size: 2.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 24px 48px rgba(6, 95, 86, 0.25);
+  }
+
+  .fallback-caption {
+    margin-top: 14px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #065f56;
+  }
+}

@@ -1,409 +1,782 @@
 <div class="home-wrapper">
-    <section class="hero-section py-4 py-lg-5">
-        <div class="container">
-            <div class="row align-items-center g-4">
 
-                <!-- Left: Headline & Search -->
-                <div class="col-lg-7">
-                    <h1 class="hero-heading mb-3">Tra cứu văn bản pháp luật nhanh chóng</h1>
-                    <p class="hero-description text-muted mb-4">
-                        Tìm kiếm, đọc và tải về văn bản pháp luật. Cập nhật tin tức pháp luật, tra cứu theo cơ quan ban
-                        hành và lĩnh vực.
-                    </p>
+  <!-- ========================================================================= -->
+  <!-- 1. HERO SECTION — SPLIT EDITORIAL + INTERACTIVE THREE.JS 3D STAGE         -->
+  <!-- ========================================================================= -->
+  <section class="hero-3d-stage position-relative overflow-hidden">
+    <div class="hero-grid-bg jh-architectural-grid"></div>
+    <div class="hero-orb hero-orb-emerald"></div>
+    <div class="hero-orb hero-orb-gold"></div>
 
-                    <!-- Search Bar -->
-                    <div class="hero-search-wrapper">
-                        <div class="hero-search-box position-relative">
-                            <i class="bi bi-search search-prefix-icon"></i>
-                            <input type="text" class="form-control hero-input"
-                                placeholder="Tìm kiếm văn bản pháp luật..." [(ngModel)]="heroSearchKeyword"
-                                (keydown.enter)="onHeroSearch()" />
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right: Quick Search Tips Card -->
-                <div class="col-lg-5">
-                    <div class="quick-tips-card p-4">
-                        <h6 class="tips-title fw-bold mb-3">Mẹo tìm nhanh</h6>
-                        <ul class="tips-list mb-0 ps-3">
-                            <li>Nhập từ khóa tiêu đề hoặc số hiệu (ví dụ: 123/2020)</li>
-                            <li>Sử dụng bộ lọc loại văn bản để thu hẹp kết quả</li>
-                            <li>Nhấp vào "Tìm văn bản" để cuộn nhanh xuống kết quả</li>
-                        </ul>
-                    </div>
-                </div>
-
-            </div>
+    <div class="container position-relative z-2">
+      <!-- Live Legal Update Ticker Pill -->
+      <div class="pt-3 pt-lg-4 mb-3">
+        <div
+          class="announcement-glass-pill d-inline-flex align-items-center gap-2"
+          role="button"
+          tabindex="0"
+          (click)="scrollToElement('latest-documents-section')">
+          <span class="pill-badge">{{ breakingNews.badge }}</span>
+          <span class="pill-text text-truncate">{{ breakingNews.content }}</span>
+          <i class="bi bi-arrow-right-short fs-5 pill-arrow"></i>
         </div>
-    </section>
+      </div>
 
-    <!-- ========================================================================= -->
-    <!-- 3. BREAKING NEWS BANNER                                                    -->
-    <!-- ========================================================================= -->
-    <div class="breaking-news-banner py-2">
-        <div class="container d-flex align-items-center justify-content-between">
-            <div class="d-flex align-items-center flex-grow-1 overflow-hidden">
-                <span class="badge-nong me-3">{{ breakingNews.badge }}</span>
-                <span class="news-text text-truncate">{{ breakingNews.content }}</span>
+      <div class="row align-items-center g-4 g-xl-5 pb-4 pb-lg-5">
+        <!-- LEFT COLUMN: Editorial Headline, Command Search & Actions -->
+        <div class="col-lg-6">
+          <div class="hero-copy-block">
+            <h1 class="hero-display-title mb-3">
+              Định chuẩn mới cho
+              <span class="d-block">
+                <span class="jh-serif-accent serif-highlight">Trí tuệ Pháp lý</span>
+                Việt Nam.
+              </span>
+            </h1>
+
+            <p class="hero-lead-text mb-4">
+              Kết hợp công nghệ <strong>Generative AI (RAG)</strong> trích dẫn điều khoản chính xác, đọc hiểu hợp đồng PDF tức thì và kết nối trực tiếp với mạng lưới Luật sư chuyên ngành.
+            </p>
+
+            <!-- Command-Palette Style Glass Search Box -->
+            <div class="hero-command-search mb-3">
+              <div class="command-search-inner d-flex align-items-center">
+                <i class="bi bi-search search-icon"></i>
+                <input
+                  type="text"
+                  class="command-input"
+                  placeholder="Tra cứu số hiệu (VD: 18/2024), tiêu đề, cơ quan ban hành..."
+                  [(ngModel)]="heroSearchKeyword"
+                  (keydown.enter)="onHeroSearch()" />
+                <kbd class="d-none d-md-inline-block search-kbd">Enter ↵</kbd>
+                <button type="button" class="btn-command-submit" (click)="onHeroSearch()">
+                  Tra cứu
+                </button>
+              </div>
             </div>
-            <i class="bi bi-arrow-right ms-2 news-arrow"></i>
+
+            <!-- Trending Quick Search Chips -->
+            <div class="trending-chips-row d-flex flex-wrap align-items-center gap-2 mb-4">
+              <span class="trending-label"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>Phổ biến:</span>
+              @for (tag of quickSearchTags; track tag) {
+                <button type="button" class="trending-chip" (click)="applyQuickTag(tag)">
+                  {{ tag }}
+                </button>
+              }
+            </div>
+
+            <!-- Primary & Secondary Hero CTAs -->
+            <div class="d-flex flex-wrap align-items-center gap-3 pt-1">
+              <button type="button" class="jh-btn-primary" (click)="navigateTo('/chat')">
+                <i class="bi bi-stars"></i>
+                <span>Hỏi Trợ lý Pháp lý AI</span>
+                <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+
+              <button type="button" class="jh-btn-secondary" (click)="navigateTo('/chat-pdf')">
+                <i class="bi bi-file-earmark-pdf text-danger"></i>
+                <span>Phân tích Hợp đồng PDF</span>
+              </button>
+            </div>
+          </div>
         </div>
+
+        <!-- RIGHT COLUMN: Interactive Three.js 3D Sculpture + Floating Glass HUDs -->
+        <div class="col-lg-6">
+          <div class="hero-3d-showcase-frame position-relative">
+            <!-- Three.js WebGL Canvas -->
+            <div class="three-stage-box">
+              <app-legal-3d-scene variant="hero"></app-legal-3d-scene>
+            </div>
+
+            <!-- Floating 3D HUD Card 1: RAG Citation Precision -->
+            <div class="floating-hud-card hud-top-left d-none d-sm-flex align-items-center gap-3">
+              <div class="hud-icon emerald">
+                <i class="bi bi-patch-check-fill"></i>
+              </div>
+              <div>
+                <div class="hud-eyebrow">AI RAG CITATION</div>
+                <div class="hud-title">Trích dẫn chuẩn Điều khoản</div>
+                <div class="hud-meta">Độ tương đồng ngữ nghĩa 99.4%</div>
+              </div>
+            </div>
+
+            <!-- Floating 3D HUD Card 2: PDF Contract Speed -->
+            <div class="floating-hud-card hud-bottom-left d-none d-sm-flex align-items-center gap-3">
+              <div class="hud-icon gold">
+                <i class="bi bi-file-earmark-richtext-fill"></i>
+              </div>
+              <div>
+                <div class="hud-eyebrow">PDF ANALYZER</div>
+                <div class="hud-title">Tóm tắt Hợp đồng 1.8 giây</div>
+                <div class="hud-meta">Phát hiện rủi ro & điều khoản</div>
+              </div>
+            </div>
+
+            <!-- Floating 3D HUD Card 3: Live Lawyer Network -->
+            <div class="floating-hud-card hud-top-right d-none d-md-flex align-items-center gap-2">
+              <span class="live-pulse-dot"></span>
+              <span class="hud-compact-text">Luật sư tư vấn 1-1</span>
+            </div>
+
+            <!-- Interactive 3D Gesture Hint -->
+            <div class="three-gesture-pill">
+              <i class="bi bi-box"></i>
+              <span>Kéo hoặc di chuột để xoay 3D</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- 2. FLOATING ARCHITECTURAL METRICS DOCK                                -->
+      <!-- ===================================================================== -->
+      <div class="metrics-dock-grid pb-5">
+        <div class="row g-3">
+          @for (stat of stats; track stat.label) {
+            <div class="col-6 col-lg-3">
+              <div class="metric-glass-card h-100 p-3 p-md-4" jhTilt3d [tiltMaxAngle]="5" [tiltLift]="3">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                  <span class="metric-value">{{ stat.value }}</span>
+                  <div class="metric-icon-box">
+                    <i class="bi" [ngClass]="stat.icon"></i>
+                  </div>
+                </div>
+                <div class="metric-label">{{ stat.label }}</div>
+                <div class="metric-sub d-none d-sm-block">{{ stat.sub }}</div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
     </div>
-    <div class="stats-counter-bar py-4">
-        <div class="container">
-            <div class="row text-center g-3">
-                @for (stat of stats; track stat.label) {
-                <div class="col-6 col-md-3">
-                    <div class="stat-item">
-                        <div class="stat-number">{{ stat.value }}</div>
-                        <div class="stat-label">{{ stat.label }}</div>
-                    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 3. 3D BENTO GRID — HỆ SINH THÁI PHÁP LÝ THÔNG MINH                        -->
+  <!-- ========================================================================= -->
+  <section class="bento-ecosystem-section py-5">
+    <div class="container">
+      <div class="section-intro text-center mx-auto mb-5">
+        <div class="jh-eyebrow-pill mb-3">
+          <span class="eyebrow-dot"></span>
+          <span>Hệ sinh thái Pháp lý Hợp nhất</span>
+        </div>
+        <h2 class="display-section-heading mb-3">
+          Mọi công cụ pháp lý bạn cần, <span class="jh-serif-accent">kiến tạo trên một nền tảng</span>.
+        </h2>
+        <p class="section-lead text-muted mb-0">
+          Từ tra cứu quy định pháp luật hàng ngày, bóc tách rủi ro hợp đồng PDF cho đến thảo luận chuyên sâu cùng đội ngũ luật sư hành nghề.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- BENTO 1 (7 Cols): Trợ lý Pháp lý AI (RAG Q&A) -->
+        <div class="col-lg-7">
+          <div
+            class="bento-card bento-ai-rag h-100 p-4 p-xl-5 d-flex flex-column justify-content-between"
+            jhTilt3d
+            [tiltMaxAngle]="5"
+            (click)="navigateTo('/chat')"
+            role="button"
+            tabindex="0">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="bento-kicker emerald">GENERATIVE AI • CHROMA VECTOR DB</span>
+                <span class="bento-arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+              <h3 class="bento-title mb-2">Trợ lý Pháp lý AI Đa lượt (RAG)</h3>
+              <p class="bento-desc mb-4">
+                Hỏi đáp pháp luật tự nhiên và nhận câu trả lời kèm căn cứ điều khoản chính xác từ hệ thống văn bản pháp luật Việt Nam, giảm thiểu tối đa hiện tượng suy diễn sai lệch.
+              </p>
+            </div>
+
+            <!-- 3D Layered Mini UI Mockup -->
+            <div class="bento-mockup-ai p-3 p-sm-4">
+              <div class="mock-query-pill mb-3">
+                <i class="bi bi-person-circle me-2 text-secondary"></i>
+                <span>“Thời hạn thông báo chấm dứt hợp đồng lao động không xác định thời hạn?”</span>
+              </div>
+              <div class="mock-ai-reply p-3">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                  <span class="ai-badge-mini"><i class="bi bi-stars me-1"></i>JurisHub AI</span>
+                  <span class="verified-law-tag">Đã đối chiếu căn cứ pháp lý</span>
                 </div>
+                <p class="small mb-2 text-dark">
+                  Người lao động cần báo trước ít nhất <strong>45 ngày</strong> đối với hợp đồng lao động không xác định thời hạn...
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="citation-pill"><i class="bi bi-journal-bookmark-fill me-1"></i>Bộ luật Lao động 2019 • Điều 35</span>
+                  <span class="citation-pill"><i class="bi bi-shield-check me-1"></i>Nghị định 145/2020/NĐ-CP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BENTO 2 (5 Cols): Phân tích & Tóm tắt Hợp đồng PDF -->
+        <div class="col-lg-5">
+          <div
+            class="bento-card bento-pdf-intel h-100 p-4 p-xl-5 d-flex flex-column justify-content-between"
+            jhTilt3d
+            [tiltMaxAngle]="5"
+            (click)="navigateTo('/chat-pdf')"
+            role="button"
+            tabindex="0">
+            <div>
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="bento-kicker gold">DOCUMENT INTELLIGENCE</span>
+                <span class="bento-arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+              <h3 class="bento-title mb-2">Đọc hiểu & Rà soát PDF</h3>
+              <p class="bento-desc mb-4">
+                Tải lên hợp đồng hoặc văn bản PDF dài hàng chục trang để tóm tắt cấu trúc và truy vấn trực tiếp từng trang tài liệu.
+              </p>
+            </div>
+
+            <!-- 3D Layered PDF Scanner Visual -->
+            <div class="bento-mockup-pdf p-3">
+              <div class="pdf-sheet-3d p-3 position-relative overflow-hidden">
+                <div class="pdf-scan-beam"></div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="pdf-red-chip">PDF</span>
+                    <span class="fw-bold small text-dark">Hop_dong_thuong_mai_2026.pdf</span>
+                  </div>
+                  <span class="jh-mono small text-muted">28 trang</span>
+                </div>
+                <div class="clause-extract-list d-flex flex-column gap-2">
+                  <div class="clause-row">
+                    <i class="bi bi-check-circle-fill text-success"></i>
+                    <span>Tóm tắt tự động 6 điều khoản trọng yếu</span>
+                  </div>
+                  <div class="clause-row warning">
+                    <i class="bi bi-exclamation-diamond-fill"></i>
+                    <span>Lưu ý: Điều 8.2 — Mức phạt vi phạm hợp đồng</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BENTO 3 (6 Cols): Diễn đàn Pháp lý & Kiểm duyệt AI -->
+        <div class="col-lg-6">
+          <div
+            class="bento-card bento-forum h-100 p-4 p-xl-5 d-flex flex-column justify-content-between"
+            jhTilt3d
+            [tiltMaxAngle]="5"
+            (click)="navigateTo('/forum')"
+            role="button"
+            tabindex="0">
+            <div class="mb-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="bento-kicker slate">COMMUNITY & AI MODERATION</span>
+                <span class="bento-arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+              <h3 class="bento-title mb-2">Diễn đàn Pháp lý Cộng đồng</h3>
+              <p class="bento-desc mb-0">
+                Thảo luận đa chiều theo từng chuyên mục luật, bình chọn câu trả lời hữu ích và bảo vệ tiêu chuẩn cộng đồng tự động qua hàng đợi AI Moderation.
+              </p>
+            </div>
+
+            <div class="bento-mockup-forum p-3 d-flex align-items-center justify-content-between gap-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="forum-shield-icon">
+                  <i class="bi bi-chat-quote-fill"></i>
+                </div>
+                <div>
+                  <div class="fw-bold small text-dark">Thủ tục sang tên sổ đỏ & thuế thu nhập cá nhân</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">14 phản hồi • Đã xác thực bởi Luật sư</div>
+                </div>
+              </div>
+              <span class="ai-safe-pill flex-shrink-0"><i class="bi bi-shield-fill-check me-1"></i>AI Verified</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BENTO 4 (6 Cols): Kết nối Luật sư Real-time 1-1 -->
+        <div class="col-lg-6">
+          <div
+            class="bento-card bento-lawyers h-100 p-4 p-xl-5 d-flex flex-column justify-content-between"
+            jhTilt3d
+            [tiltMaxAngle]="5"
+            (click)="navigateTo('/message')"
+            role="button"
+            tabindex="0">
+            <div class="mb-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <span class="bento-kicker emerald">REAL-TIME WEBSOCKET CONSULTATION</span>
+                <span class="bento-arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
+              </div>
+              <h3 class="bento-title mb-2">Kết nối Luật sư Trực tuyến 1-1</h3>
+              <p class="bento-desc mb-0">
+                Khi tình huống đòi hỏi chiến lược pháp lý chuyên biệt, nhắn tin trao đổi trực tiếp theo thời gian thực với luật sư đúng lĩnh vực chuyên môn.
+              </p>
+            </div>
+
+            <div class="bento-mockup-lawyer p-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+              <div class="d-flex align-items-center gap-3">
+                <div class="lawyer-avatar-stack d-flex">
+                  <span class="av-item av-1">LS</span>
+                  <span class="av-item av-2">TH</span>
+                  <span class="av-item av-3">ĐM</span>
+                </div>
+                <div>
+                  <div class="fw-bold small text-dark">Đội ngũ Luật sư Chuyên ngành</div>
+                  <div class="text-muted" style="font-size: 0.78rem;">Doanh nghiệp • Đất đai • Dân sự • Hình sự</div>
+                </div>
+              </div>
+              <span class="realtime-pill"><span class="dot"></span>Trực tuyến</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 4. QUY TRÌNH 3 BƯỚC THÔNG MINH                                            -->
+  <!-- ========================================================================= -->
+  <section class="workflow-section py-5">
+    <div class="container">
+      <div class="workflow-glass-container p-4 p-lg-5">
+        <div class="row g-4 align-items-start">
+          @for (item of workflowSteps; track item.step) {
+            <div class="col-md-4">
+              <div class="workflow-step-item">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <span class="step-num jh-mono">{{ item.step }}</span>
+                  <div class="step-icon-circle">
+                    <i class="bi" [ngClass]="item.icon"></i>
+                  </div>
+                  <div class="step-connector d-none d-md-block flex-grow-1"></div>
+                </div>
+                <h4 class="step-title mb-2">{{ item.title }}</h4>
+                <p class="step-desc mb-0">{{ item.desc }}</p>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 5. LĨNH VỰC PHÁP LUẬT & KHO VĂN BẢN CHÍNH THỐNG                           -->
+  <!-- ========================================================================= -->
+  <main class="main-content py-5">
+    <div class="container">
+
+      <!-- Section: Lĩnh vực pháp luật (Full-width 8-card 3D Grid) -->
+      <section class="mb-5 pb-2">
+        <div class="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
+          <div>
+            <div class="jh-eyebrow-pill mb-2">
+              <span class="eyebrow-dot"></span>
+              <span>Danh mục chuyên ngành</span>
+            </div>
+            <h2 class="section-title mb-0">Khám phá theo Lĩnh vực Pháp luật</h2>
+          </div>
+          <button
+            type="button"
+            class="btn-reset-pill"
+            (click)="resetFilters(); scrollToElement('latest-documents-section')">
+            <span>Xem toàn bộ văn bản</span>
+            <i class="bi bi-arrow-down-short fs-5"></i>
+          </button>
+        </div>
+
+        <div class="row g-3">
+          @for (cat of categories; track cat.id) {
+            <div class="col-sm-6 col-lg-3">
+              <div
+                class="category-card-3d p-3 p-xl-4 h-100 d-flex flex-column justify-content-between"
+                jhTilt3d
+                [tiltMaxAngle]="6"
+                (click)="filterByCategory(cat)"
+                role="button"
+                tabindex="0">
+                <div>
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="cat-icon-orb">
+                      <i class="bi" [ngClass]="cat.icon"></i>
+                    </div>
+                    <span
+                      class="category-tag-badge"
+                      [style.backgroundColor]="cat.tagBg"
+                      [style.color]="cat.tagColor">
+                      {{ cat.tag }}
+                    </span>
+                  </div>
+                  <h3 class="category-name mb-3">{{ cat.name }}</h3>
+                </div>
+
+                <div>
+                  <div class="d-flex align-items-center justify-content-between small mb-2">
+                    <span class="count-text">{{ cat.count }} văn bản</span>
+                    <span class="trend-text">↗ {{ cat.percent | number: '1.0-1' }}%</span>
+                  </div>
+                  <div class="progress category-progress">
+                    <div
+                      class="progress-bar"
+                      role="progressbar"
+                      [style.width.%]="cat.percent * 3.5">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- Section: Kho Văn bản Pháp luật + Smart Sidebar -->
+      <div class="row g-4" id="latest-documents-section">
+        <!-- LEFT COLUMN: Document Explorer -->
+        <div class="col-lg-8">
+          <section class="doc-explorer-panel p-4 p-md-4">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+              <div class="d-flex align-items-center gap-2">
+                <div class="section-icon-badge">
+                  <i class="bi bi-journal-text"></i>
+                </div>
+                <div>
+                  <h2 class="section-title mb-0">Kho Văn bản Pháp luật Chính thống</h2>
+                  <span class="text-muted small">Hiển thị {{ filteredDocuments.length }} văn bản phù hợp</span>
+                </div>
+              </div>
+
+              @if (hasActiveFilter) {
+                <button type="button" class="btn-clear-filter" (click)="resetFilters()">
+                  <i class="bi bi-x-circle me-1"></i>Xóa bộ lọc
+                </button>
+              }
+            </div>
+
+            <!-- Search & Type Filter Bar -->
+            <div class="filter-controls-row d-flex flex-column flex-md-row gap-3 mb-4">
+              <div class="doc-search-field flex-grow-1 position-relative">
+                <i class="bi bi-search field-search-icon"></i>
+                <input
+                  type="text"
+                  class="form-control luxury-search-input"
+                  placeholder="Tìm theo tiêu đề, số hiệu, người ký hoặc cơ quan ban hành..."
+                  [(ngModel)]="docSearchKeyword"
+                  (ngModelChange)="currentPage = 1" />
+                @if (docSearchKeyword) {
+                  <button
+                    type="button"
+                    class="btn-input-clear"
+                    (click)="docSearchKeyword = ''; currentPage = 1"
+                    aria-label="Xóa từ khóa">
+                    <i class="bi bi-x-lg"></i>
+                  </button>
                 }
-            </div>
-        </div>
-    </div>
+              </div>
 
-    <main class="main-content py-5">
-        <div class="container">
-            <div class="row g-4">
-
-                <!-- LEFT COLUMN: Lĩnh vực pháp luật & Văn bản mới nhất -->
-                <div class="col-lg-8">
-
-                    <!-- Section: Lĩnh vực pháp luật -->
-                    <section class="mb-5">
-                        <div class="section-header d-flex align-items-center justify-content-between mb-4">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="bi bi-folder2 text-teal fs-4"></i>
-                                <h2 class="section-title mb-0">Lĩnh vực pháp luật</h2>
-                                <span class="meta-pill ms-2">
-                                    <i class="bi bi-bar-chart me-1"></i> 14 lĩnh vực
-                                </span>
-                            </div>
-                            <button class="btn btn-outline-teal btn-sm rounded-pill px-3 py-1">
-                                Xem tất cả (14)
-                            </button>
-                        </div>
-
-                        <!-- Category Grid (8 items) -->
-                        <div class="row g-3">
-                            @for (cat of categories; track cat.id) {
-                            <div class="col-sm-6 col-md-3">
-                                <div class="category-card p-3 h-100" (click)="filterByCategory(cat)">
-                                    <div class="category-tag-badge mb-2"
-                                        [style.backgroundColor]="cat.tagBg || '#f1f5f9'"
-                                        [style.color]="cat.tagColor || '#475569'">
-                                        <span>{{ cat.tag }}</span>
-                                        <i class="bi bi-chevron-right ms-1"></i>
-                                    </div>
-                                    <h3 class="category-name mb-3">{{ cat.name }}</h3>
-                                    <div
-                                        class="d-flex align-items-center justify-content-between small text-muted mb-2">
-                                        <span class="count-text">{{ cat.count }} văn bản</span>
-                                        <span class="trend-text">↗ {{ cat.percent | number:'1.1-1' }}%</span>
-                                    </div>
-                                    <div class="progress category-progress">
-                                        <div class="progress-bar bg-teal" role="progressbar"
-                                            [style.width.%]="cat.percent * 3">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            }
-                        </div>
-                    </section>
-
-                    <!-- Section: Văn bản pháp luật mới nhất -->
-                    <section id="latest-documents-section" class="mb-4">
-                        <div class="section-header d-flex align-items-center justify-content-between mb-4">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="bi bi-file-earmark-text text-teal fs-4"></i>
-                                <h2 class="section-title mb-0">Văn bản pháp luật mới nhất</h2>
-                            </div>
-                            <span class="text-muted small">{{ filteredDocuments.length }} văn bản</span>
-                        </div>
-
-                        <!-- Filter Controls Row -->
-                        <div class="filter-controls-row d-flex flex-column flex-sm-row gap-3 mb-4">
-                            <div class="flex-grow-1">
-                                <app-custom-input
-                                    placeholder="Tìm kiếm văn bản theo tiêu đề, số hiệu, cơ quan ban hành..."
-                                    [(ngModel)]="docSearchKeyword" prefix='<i class="bi bi-search"></i>'>
-                                </app-custom-input>
-                            </div>
-                            <div class="filter-dropdown-wrapper" style="min-width: 170px;">
-                                <app-select-dropdown [options]="docTypeOptions" [(ngModel)]="selectedDocTypeValue"
-                                    (selectionChange)="onDocTypeFilterChange($event)">
-                                </app-select-dropdown>
-                            </div>
-                        </div>
-
-                        <!-- Documents List -->
-                        <div class="documents-list d-flex flex-column gap-3">
-                            @for (doc of paginatedDocuments; track doc.id) {
-                            <div class="document-card p-4">
-                                <!-- Header Badges & Actions -->
-                                <div
-                                    class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
-                                    <div class="d-flex align-items-center flex-wrap gap-2">
-                                        <tellerapp-badge [color]="doc.typeBadgeColor">{{ doc.type }}</tellerapp-badge>
-                                        <tellerapp-badge [color]="'default'">{{ doc.status }}</tellerapp-badge>
-                                        <tellerapp-badge [color]="doc.codeBadgeColor">{{ doc.code }}</tellerapp-badge>
-                                    </div>
-
-                                    <!-- Action Buttons -->
-                                    <div class="d-flex align-items-center gap-2">
-                                        <app-button variant="secondary" size="xs" label="Xem chi tiết"
-                                            iconLeft='<i class="bi bi-eye me-1"></i>' [customStyle]="{
-                          backgroundColor: '#f8fafc',
-                          borderColor: '#e2e8f0',
-                          borderWidth: '1px',
-                          color: '#334155',
-                          borderRadius: '6px',
-                          height: '32px',
-                          fontSize: '12px',
-                          fontWeight: '500'
-                        }" (btnClick)="handleViewDetail(doc)">
-                                        </app-button>
-                                        <app-button variant="secondary" size="xs" label="Tải về"
-                                            iconLeft='<i class="bi bi-download me-1"></i>' [customStyle]="{
-                          backgroundColor: '#f8fafc',
-                          borderColor: '#e2e8f0',
-                          borderWidth: '1px',
-                          color: '#334155',
-                          borderRadius: '6px',
-                          height: '32px',
-                          fontSize: '12px',
-                          fontWeight: '500'
-                        }" (btnClick)="handleDownload(doc)">
-                                        </app-button>
-                                        <app-button variant="secondary" size="xs" label="Nguồn gốc"
-                                            iconLeft='<i class="bi bi-box-arrow-up-right me-1"></i>' [customStyle]="{
-                          backgroundColor: '#f8fafc',
-                          borderColor: '#e2e8f0',
-                          borderWidth: '1px',
-                          color: '#334155',
-                          borderRadius: '6px',
-                          height: '32px',
-                          fontSize: '12px',
-                          fontWeight: '500'
-                        }" (btnClick)="handleSource(doc)">
-                                        </app-button>
-                                    </div>
-                                </div>
-
-                                <!-- Document Title -->
-                                <h4 class="document-title mb-3" (click)="handleViewDetail(doc)">
-                                    {{ doc.title }}
-                                </h4>
-
-                                <!-- Document Meta info -->
-                                <div
-                                    class="document-meta d-flex flex-wrap align-items-center gap-4 text-muted small mb-3">
-                                    <span class="d-flex align-items-center gap-1">
-                                        <i class="bi bi-book"></i> {{ doc.agency }}
-                                    </span>
-                                    <span class="d-flex align-items-center gap-1">
-                                        <i class="bi bi-person"></i> {{ doc.signer }}
-                                    </span>
-                                    <span class="d-flex align-items-center gap-1">
-                                        <i class="bi bi-calendar3"></i> {{ doc.issuedDate }}
-                                    </span>
-                                </div>
-
-                                <!-- Excerpt snippet -->
-                                <p class="document-excerpt text-muted small mb-0">
-                                    {{ doc.excerpt }}
-                                </p>
-                            </div>
-                            } @empty {
-                            <div class="text-center py-5 text-muted">
-                                <i class="bi bi-search fs-1 mb-2 d-block text-secondary"></i>
-                                <p>Không tìm thấy văn bản phù hợp với điều kiện tìm kiếm.</p>
-                            </div>
-                            }
-                        </div>
-
-                        <!-- Pagination Bar -->
-                        <div class="pagination-bar d-flex align-items-center justify-content-center gap-2 mt-5">
-                            <button type="button" class="btn-pagination-nav" [disabled]="currentPage === 1"
-                                (click)="setPage(currentPage - 1)">
-                                Trước
-                            </button>
-
-                            @for (page of pageNumbers; track page) {
-                            <button type="button" class="btn-pagination-number" [class.active]="currentPage === page"
-                                (click)="setPage(page)">
-                                {{ page }}
-                            </button>
-                            }
-
-                            <button type="button" class="btn-pagination-nav" [disabled]="currentPage === totalPages"
-                                (click)="setPage(currentPage + 1)">
-                                Sau
-                            </button>
-                        </div>
-
-                    </section>
-
-                </div>
-
-                <!-- RIGHT COLUMN: Sidebar Cards -->
-                <div class="col-lg-4">
-                    <aside class="sidebar-wrapper d-flex flex-column gap-4">
-
-                        <!-- Card 1: Cơ quan ban hành phổ biến -->
-                        <div class="sidebar-card p-4">
-                            <div class="d-flex align-items-center gap-2 mb-4">
-                                <i class="bi bi-building text-teal fs-5"></i>
-                                <h3 class="sidebar-card-title mb-0">Cơ quan ban hành phổ biến</h3>
-                            </div>
-
-                            <div class="agencies-list d-flex flex-column gap-3">
-                                @for (agency of popularAgencies; track agency.id) {
-                                <div class="agency-item" (click)="filterByAgency(agency)">
-                                    <div class="d-flex align-items-center justify-content-between mb-1">
-                                        <span class="agency-name">{{ agency.name }}</span>
-                                        <i class="bi bi-chevron-right text-muted small"></i>
-                                    </div>
-                                    <div class="agency-sub mb-2 small text-muted">{{ agency.count }} văn bản</div>
-                                    <div class="progress agency-progress">
-                                        <div class="progress-bar bg-teal" [style.width.%]="agency.percent"></div>
-                                    </div>
-                                </div>
-                                }
-                            </div>
-                        </div>
-
-                        <!-- Card 2: Tương tác nhanh -->
-                        <div class="sidebar-card p-4">
-                            <div class="d-flex align-items-center gap-2 mb-3">
-                                <i class="bi bi-chat-dots text-teal fs-5"></i>
-                                <h3 class="sidebar-card-title mb-0">Tương tác nhanh</h3>
-                            </div>
-
-                            <div class="quick-actions-list d-flex flex-column gap-2 pt-2">
-                                <!-- Action 1: Đặt câu hỏi pháp lý (Green button) -->
-                                <button type="button"
-                                    class="btn-quick-action btn-quick-action-primary d-flex align-items-center gap-2 px-3 py-2 text-white"
-                                    (click)="handleQuickAction('question')">
-                                    <i class="bi bi-chat-left-text fs-5"></i>
-                                    <span>Đặt câu hỏi pháp lý</span>
-                                </button>
-
-                                <!-- Action 2: Chat với AI Lawyer (Outline button) -->
-                                <button type="button"
-                                    class="btn-quick-action btn-quick-action-outline d-flex align-items-center gap-2 px-3 py-2"
-                                    (click)="handleQuickAction('ai-lawyer')">
-                                    <i class="bi bi-robot fs-5"></i>
-                                    <span>Chat với AI Lawyer</span>
-                                </button>
-
-                                <!-- Action 3: Tra cứu văn bản (Outline button) -->
-                                <button type="button"
-                                    class="btn-quick-action btn-quick-action-outline d-flex align-items-center gap-2 px-3 py-2"
-                                    (click)="handleQuickAction('search-doc')">
-                                    <i class="bi bi-file-earmark-text fs-5"></i>
-                                    <span>Tra cứu văn bản</span>
-                                </button>
-
-                                <!-- Action 4: Tìm luật sư (Outline button) -->
-                                <button type="button"
-                                    class="btn-quick-action btn-quick-action-outline d-flex align-items-center gap-2 px-3 py-2"
-                                    (click)="handleQuickAction('find-lawyer')">
-                                    <i class="bi bi-briefcase fs-5"></i>
-                                    <span>Tìm luật sư</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Card 3: Loại văn bản phổ biến -->
-                        <div class="sidebar-card p-4">
-                            <div class="d-flex align-items-center gap-2 mb-4">
-                                <i class="bi bi-diagram-3 text-teal fs-5"></i>
-                                <h3 class="sidebar-card-title mb-0">Loại văn bản phổ biến</h3>
-                            </div>
-
-                            <div class="doc-types-list d-flex flex-column gap-3">
-                                @for (type of popularDocTypes; track type.name) {
-                                <div class="doc-type-item d-flex align-items-center justify-content-between p-2 rounded"
-                                    (click)="filterByDocTypeSummary(type)">
-                                    <div class="d-flex align-items-center gap-3">
-                                        <i [class]="type.icon + ' text-muted fs-5'"></i>
-                                        <span class="type-name">{{ type.name }}</span>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-2">
-                                        <span class="type-count-badge">{{ type.count }}</span>
-                                        <i class="bi bi-chevron-right text-muted small"></i>
-                                    </div>
-                                </div>
-                                }
-                            </div>
-                        </div>
-
-                    </aside>
-                </div>
-
-            </div>
-        </div>
-
-    </main>
-
-
-
-    <!-- Modal Xem Chi Tiết Văn Bản Pháp Luật -->
-    <lib-modal-custom [isOpen]="isDetailModalOpen"
-        [title]="selectedDoc?.code ? (selectedDoc?.code + ' - Chi tiết văn bản') : 'Chi tiết văn bản'" size="lg"
-        [showFooter]="true" (closeDialog)="closeDetailModal()">
-        @if (selectedDoc) {
-        <div class="doc-detail-modal-body p-2">
-            <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
-                <tellerapp-badge [color]="selectedDoc.typeBadgeColor">{{ selectedDoc.type }}</tellerapp-badge>
-                <tellerapp-badge [color]="'default'">{{ selectedDoc.status }}</tellerapp-badge>
-                <tellerapp-badge [color]="selectedDoc.codeBadgeColor">{{ selectedDoc.code }}</tellerapp-badge>
+              <div class="filter-dropdown-wrapper" style="min-width: 205px;">
+                <app-select-dropdown
+                  [options]="docTypeOptions"
+                  [(ngModel)]="selectedDocTypeValue"
+                  (selectionChange)="onDocTypeFilterChange($event)">
+                </app-select-dropdown>
+              </div>
             </div>
 
-            <h5 class="fw-bold mb-3 text-dark">{{ selectedDoc.title }}</h5>
+            <!-- Documents List -->
+            <div class="documents-list d-flex flex-column gap-3">
+              @for (doc of paginatedDocuments; track doc.id) {
+                <article class="document-card-luxury p-4">
+                  <!-- Top Row: Badges & Quick Actions -->
+                  <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
+                    <div class="d-flex align-items-center flex-wrap gap-2">
+                      <tellerapp-badge [color]="doc.typeBadgeColor">{{ doc.type }}</tellerapp-badge>
+                      <span class="doc-code-chip jh-mono">{{ doc.code }}</span>
+                      <span class="doc-status-chip">
+                        <span class="dot"></span>{{ doc.status }}
+                      </span>
+                    </div>
 
-            <div class="row g-2 mb-3 p-3 bg-light rounded text-muted small">
-                <div class="col-md-4">
-                    <span class="fw-semibold text-secondary">Cơ quan ban hành:</span> {{ selectedDoc.agency }}
+                    <div class="doc-card-actions d-flex align-items-center gap-2">
+                      <button type="button" class="btn-doc-tool primary" (click)="handleViewDetail(doc)">
+                        <i class="bi bi-eye"></i>
+                        <span>Chi tiết</span>
+                      </button>
+                      <button type="button" class="btn-doc-tool" (click)="handleDownload(doc)" title="Tải về văn bản">
+                        <i class="bi bi-download"></i>
+                        <span class="d-none d-xl-inline">Tải về</span>
+                      </button>
+                      @if (doc.link) {
+                        <button type="button" class="btn-doc-tool" (click)="handleSource(doc)" title="Mở nguồn gốc">
+                          <i class="bi bi-box-arrow-up-right"></i>
+                        </button>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- Document Title -->
+                  <h4 class="document-title mb-3" (click)="handleViewDetail(doc)">
+                    {{ doc.title }}
+                  </h4>
+
+                  <!-- Excerpt -->
+                  <p class="document-excerpt mb-3">
+                    {{ doc.excerpt }}
+                  </p>
+
+                  <!-- Meta Footer -->
+                  <div class="document-meta d-flex flex-wrap align-items-center gap-3 pt-2">
+                    <span class="meta-item">
+                      <i class="bi bi-bank"></i> {{ doc.agency }}
+                    </span>
+                    <span class="meta-item">
+                      <i class="bi bi-pen"></i> {{ doc.signer }}
+                    </span>
+                    <span class="meta-item">
+                      <i class="bi bi-calendar3"></i> {{ doc.issuedDate }}
+                    </span>
+                  </div>
+                </article>
+              } @empty {
+                <div class="empty-docs-box text-center py-5 px-3">
+                  <div class="empty-orb mx-auto mb-3">
+                    <i class="bi bi-journal-x"></i>
+                  </div>
+                  <h5 class="fw-bold text-dark mb-2">Không tìm thấy văn bản phù hợp</h5>
+                  <p class="text-muted small mb-3">Hãy thử từ khóa khác hoặc xóa bộ lọc hiện tại để xem toàn bộ kho dữ liệu.</p>
+                  <button type="button" class="jh-btn-secondary" (click)="resetFilters()">
+                    Đặt lại bộ lọc
+                  </button>
                 </div>
-                <div class="col-md-4">
-                    <span class="fw-semibold text-secondary">Người ký:</span> {{ selectedDoc.signer }}
-                </div>
-                <div class="col-md-4">
-                    <span class="fw-semibold text-secondary">Ngày ban hành:</span> {{ selectedDoc.issuedDate }}
-                </div>
+              }
             </div>
 
-            <h6 class="fw-bold mb-2">Nội dung chi tiết:</h6>
-            <div class="doc-full-content p-3 bg-white border rounded"
-                style="max-height: 380px; overflow-y: auto; white-space: pre-wrap; font-size: 0.9rem; line-height: 1.6;">
-                {{ selectedDoc.cleanedContent || selectedDoc.excerpt }}
-            </div>
-        </div>
-        }
+            <!-- Pagination -->
+            @if (totalPages > 1) {
+              <div class="pagination-bar d-flex flex-wrap align-items-center justify-content-center gap-2 mt-4 pt-2">
+                <button
+                  type="button"
+                  class="btn-pagination-nav"
+                  [disabled]="currentPage === 1"
+                  (click)="setPage(currentPage - 1)">
+                  <i class="bi bi-chevron-left me-1"></i>Trước
+                </button>
 
-        @if (selectedDoc) {
-        <div modal-footer class="d-flex justify-content-end gap-2 w-100">
-            @if (selectedDoc.link) {
-            <app-button variant="outline" size="sm" label="Nguồn gốc"
-                iconLeft='<i class="bi bi-box-arrow-up-right me-1"></i>' (btnClick)="handleSource(selectedDoc)">
-            </app-button>
+                @for (page of pageNumbers; track page) {
+                  <button
+                    type="button"
+                    class="btn-pagination-number"
+                    [class.active]="currentPage === page"
+                    (click)="setPage(page)">
+                    {{ page }}
+                  </button>
+                }
+
+                <button
+                  type="button"
+                  class="btn-pagination-nav"
+                  [disabled]="currentPage === totalPages"
+                  (click)="setPage(currentPage + 1)">
+                  Sau<i class="bi bi-chevron-right ms-1"></i>
+                </button>
+              </div>
             }
-            <app-button variant="secondary" size="sm" label="Tải về file" iconLeft='<i class="bi bi-download me-1"></i>'
-                (btnClick)="handleDownload(selectedDoc)">
-            </app-button>
-            <app-button variant="primary" size="sm" label="Đóng" (btnClick)="closeDetailModal()">
-            </app-button>
+          </section>
         </div>
+
+        <!-- RIGHT COLUMN: Smart Sidebar -->
+        <div class="col-lg-4">
+          <aside class="sidebar-wrapper d-flex flex-column gap-4">
+
+            <!-- Card 1: Trung tâm Tương tác nhanh AI & Cộng đồng -->
+            <div class="sidebar-luxury-card quick-hub-card p-4">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <i class="bi bi-lightning-charge-fill text-warning fs-5"></i>
+                <h3 class="sidebar-card-title mb-0">Trợ giúp Pháp lý Tức thì</h3>
+              </div>
+              <p class="text-muted small mb-3">
+                Chọn công cụ phù hợp nhất với nhu cầu tra cứu hoặc tư vấn của bạn.
+              </p>
+
+              <div class="d-flex flex-column gap-2">
+                <button
+                  type="button"
+                  class="btn-hub-action primary"
+                  (click)="handleQuickAction('ai-lawyer')">
+                  <span class="hub-icon"><i class="bi bi-stars"></i></span>
+                  <span class="hub-text">
+                    <strong>Chat với AI Lawyer</strong>
+                    <small>Trích dẫn điều khoản RAG 24/7</small>
+                  </span>
+                  <i class="bi bi-arrow-right ms-auto"></i>
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-hub-action"
+                  (click)="handleQuickAction('chat-pdf')">
+                  <span class="hub-icon"><i class="bi bi-file-earmark-pdf"></i></span>
+                  <span class="hub-text">
+                    <strong>Phân tích Hợp đồng PDF</strong>
+                    <small>Tóm tắt & hỏi đáp theo trang</small>
+                  </span>
+                  <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-hub-action"
+                  (click)="handleQuickAction('question')">
+                  <span class="hub-icon"><i class="bi bi-chat-left-quote"></i></span>
+                  <span class="hub-text">
+                    <strong>Đặt câu hỏi Diễn đàn</strong>
+                    <small>Nhận giải đáp từ cộng đồng</small>
+                  </span>
+                  <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                </button>
+
+                <button
+                  type="button"
+                  class="btn-hub-action"
+                  (click)="handleQuickAction('find-lawyer')">
+                  <span class="hub-icon"><i class="bi bi-briefcase"></i></span>
+                  <span class="hub-text">
+                    <strong>Nhắn tin với Luật sư</strong>
+                    <small>Tư vấn chuyên sâu 1-1</small>
+                  </span>
+                  <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 2: Cơ quan ban hành phổ biến -->
+            <div class="sidebar-luxury-card p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="bi bi-bank2 text-emerald fs-5"></i>
+                  <h3 class="sidebar-card-title mb-0">Cơ quan ban hành</h3>
+                </div>
+                <span class="mini-count-pill">Top 5</span>
+              </div>
+
+              <div class="agencies-list d-flex flex-column gap-3">
+                @for (agency of popularAgencies; track agency.id) {
+                  <div class="agency-item" (click)="filterByAgency(agency)" role="button" tabindex="0">
+                    <div class="d-flex align-items-center justify-content-between mb-1">
+                      <span class="agency-name">{{ agency.name }}</span>
+                      <span class="agency-badge jh-mono">{{ agency.count }}</span>
+                    </div>
+                    <div class="progress agency-progress">
+                      <div class="progress-bar" [style.width.%]="agency.percent"></div>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+
+            <!-- Card 3: Loại văn bản phổ biến -->
+            <div class="sidebar-luxury-card p-4">
+              <div class="d-flex align-items-center gap-2 mb-3">
+                <i class="bi bi-layers text-emerald fs-5"></i>
+                <h3 class="sidebar-card-title mb-0">Phân loại Văn bản</h3>
+              </div>
+
+              <div class="doc-types-list d-flex flex-column gap-2">
+                @for (type of popularDocTypes; track type.name) {
+                  <div
+                    class="doc-type-item d-flex align-items-center justify-content-between p-2 px-3"
+                    [class.selected]="selectedDocTypeValue === type.name"
+                    (click)="filterByDocTypeSummary(type)"
+                    role="button"
+                    tabindex="0">
+                    <div class="d-flex align-items-center gap-2">
+                      <i [class]="type.icon + ' type-icon'"></i>
+                      <span class="type-name">{{ type.name }}</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="type-count-badge jh-mono">{{ type.count }}</span>
+                      <i class="bi bi-chevron-right text-muted small"></i>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Xem Chi Tiết Văn Bản Pháp Luật -->
+  <lib-modal-custom
+    [isOpen]="isDetailModalOpen"
+    [title]="selectedDoc?.code ? (selectedDoc?.code + ' — Hồ sơ Văn bản Pháp luật') : 'Chi tiết văn bản'"
+    size="lg"
+    [showFooter]="true"
+    (closeDialog)="closeDetailModal()">
+    @if (selectedDoc) {
+      <div class="doc-detail-modal-body p-2">
+        <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
+          <tellerapp-badge [color]="selectedDoc.typeBadgeColor">{{ selectedDoc.type }}</tellerapp-badge>
+          <span class="doc-code-chip jh-mono">{{ selectedDoc.code }}</span>
+          <span class="doc-status-chip"><span class="dot"></span>{{ selectedDoc.status }}</span>
+        </div>
+
+        <h5 class="fw-bold mb-3 text-dark" style="line-height: 1.45;">{{ selectedDoc.title }}</h5>
+
+        <div class="row g-2 mb-3 p-3 rounded-3 border bg-light text-muted small">
+          <div class="col-md-4">
+            <span class="fw-semibold text-dark d-block">Cơ quan ban hành</span>
+            {{ selectedDoc.agency }}
+          </div>
+          <div class="col-md-4">
+            <span class="fw-semibold text-dark d-block">Người ký</span>
+            {{ selectedDoc.signer }}
+          </div>
+          <div class="col-md-4">
+            <span class="fw-semibold text-dark d-block">Ngày ban hành</span>
+            {{ selectedDoc.issuedDate }}
+          </div>
+        </div>
+
+        <h6 class="fw-bold mb-2 text-dark">Toàn văn nội dung đã số hóa:</h6>
+        <div
+          class="doc-full-content p-3 p-md-4 bg-white border rounded-3"
+          style="max-height: 390px; overflow-y: auto; white-space: pre-wrap; font-size: 0.92rem; line-height: 1.7; color: #1e293b;">
+          {{ selectedDoc.cleanedContent || selectedDoc.excerpt }}
+        </div>
+      </div>
+    }
+
+    @if (selectedDoc) {
+      <div modal-footer class="d-flex justify-content-end gap-2 w-100">
+        @if (selectedDoc.link) {
+          <app-button
+            variant="outline"
+            size="sm"
+            label="Nguồn gốc"
+            iconLeft='<i class="bi bi-box-arrow-up-right me-1"></i>'
+            (btnClick)="handleSource(selectedDoc)">
+          </app-button>
         }
-    </lib-modal-custom>
+        <app-button
+          variant="secondary"
+          size="sm"
+          label="Tải về (.txt)"
+          iconLeft='<i class="bi bi-download me-1"></i>'
+          (btnClick)="handleDownload(selectedDoc)">
+        </app-button>
+        <app-button
+          variant="primary"
+          size="sm"
+          label="Đóng"
+          (btnClick)="closeDetailModal()">
+        </app-button>
+      </div>
+    }
+  </lib-modal-custom>
 
-    <!-- Scroll to Top Component -->
-    <tellerapp-scroll-to-top></tellerapp-scroll-to-top>
-
+  <tellerapp-scroll-to-top></tellerapp-scroll-to-top>
 </div>

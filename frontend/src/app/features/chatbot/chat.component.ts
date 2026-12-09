@@ -11,11 +11,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import {
-  ButtonComponent,
-  BadgeComponent,
   ConfirmPopupComponent,
   ToastMessageComponent,
-  LoadingSpinnerComponent
+  LoadingSpinnerComponent,
+  Tilt3dDirective
 } from '../../shared/components';
 import { ChatService, Conversation, ChatMessage } from '../../core/services/chat.service';
 import { AuthService } from '../../core/services/auth.service';
@@ -38,11 +37,10 @@ interface SuggestionPrompt {
     CommonModule,
     FormsModule,
     RouterModule,
-    ButtonComponent,
-    BadgeComponent,
     ConfirmPopupComponent,
     ToastMessageComponent,
-    LoadingSpinnerComponent
+    LoadingSpinnerComponent,
+    Tilt3dDirective
   ],
   templateUrl: './chat.component.html',
   styleUrl: './chat.component.scss'

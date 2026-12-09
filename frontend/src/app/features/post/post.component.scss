@@ -3,92 +3,98 @@
   width: 100%;
 }
 
-$primary-teal: #08544e;
-$primary-teal-dark: #053b37;
-$text-dark: #0f172a;
-$text-muted: #64748b;
-$border-color: #e2e8f0;
+$emerald-900: #05443e;
+$emerald-800: #065f56;
+$emerald-50: #ecfdf5;
+$ink-950: #09101d;
+$ink-500: #64748b;
 
 .my-posts-page-wrapper {
-  background-color: #f8fafc;
-  min-height: calc(100vh - 72px);
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: $text-dark;
+  background:
+    radial-gradient(600px circle at 10% 0%, rgba(16, 185, 129, 0.06), transparent 60%),
+    var(--jh-bg-pearl);
+  min-height: calc(100vh - 74px);
+  color: $ink-950;
 }
 
 .my-posts-container {
-  max-width: 1140px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
 .my-posts-header {
   .page-title {
-    font-size: 1.85rem;
+    font-size: 2rem;
     font-weight: 800;
-    color: #0f2c42;
-    letter-spacing: -0.5px;
+    color: $ink-950;
+    letter-spacing: -0.03em;
   }
 
   .page-subtitle {
-    font-size: 0.95rem;
+    font-size: 0.96rem;
+    color: $ink-500;
   }
 }
 
 .my-posts-card {
   background-color: #ffffff;
-  border: 1px solid $border-color;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 12px 32px -14px rgba(9, 16, 29, 0.06);
   min-height: 420px;
 }
 
 .tab-btn {
   background: transparent;
-  border: none;
-  border-radius: 6px;
-  padding: 8px 16px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  padding: 8px 18px;
+  font-size: 0.89rem;
+  font-weight: 600;
   color: #475569;
   cursor: pointer;
-  transition: all 0.15s ease-in-out;
+  transition: all 0.18s ease;
 
   &:hover:not(.active) {
-    background-color: #f1f5f9;
-    color: #0f172a;
+    background-color: #f3f6f9;
+    color: $ink-950;
   }
 
   &.active {
-    background-color: $primary-teal;
+    background: linear-gradient(135deg, $emerald-800, $emerald-900);
     color: #ffffff;
-    font-weight: 600;
+    box-shadow: 0 6px 14px rgba(6, 95, 86, 0.24);
   }
 }
 
 .empty-state-box {
-  padding: 60px 20px;
+  padding: 64px 20px;
 
   .empty-message {
     font-size: 0.95rem;
-    color: #64748b;
+    color: $ink-500;
   }
 }
 
 .post-item-card {
-  background-color: #ffffff;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  background-color: #fafbfd;
+  border-color: rgba(15, 23, 42, 0.07) !important;
+  border-radius: 16px !important;
+  transition: all 0.2s ease;
 
   &:hover {
-    border-color: #cbd5e1 !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    background-color: #ffffff;
+    border-color: rgba(6, 95, 86, 0.25) !important;
+    box-shadow: 0 10px 24px -10px rgba(6, 95, 86, 0.1);
+    transform: translateY(-1px);
   }
 
   .post-item-title a {
-    color: #0f2c42;
+    color: $ink-950;
     transition: color 0.15s ease;
 
     &:hover {
-      color: $primary-teal;
+      color: $emerald-800;
     }
   }
 }

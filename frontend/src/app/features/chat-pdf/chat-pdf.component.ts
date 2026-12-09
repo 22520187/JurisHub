@@ -11,12 +11,11 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import {
-  ButtonComponent,
-  BadgeComponent,
   ConfirmPopupComponent,
   ToastMessageComponent,
   LoadingSpinnerComponent,
-  ModalCustomComponent
+  ModalCustomComponent,
+  Tilt3dDirective
 } from '../../shared/components';
 import {
   ChatPdfService,
@@ -33,12 +32,11 @@ import { AuthService } from '../../core/services/auth.service';
     CommonModule,
     FormsModule,
     RouterModule,
-    ButtonComponent,
-    BadgeComponent,
     ConfirmPopupComponent,
     ToastMessageComponent,
     LoadingSpinnerComponent,
-    ModalCustomComponent
+    ModalCustomComponent,
+    Tilt3dDirective
   ],
   templateUrl: './chat-pdf.component.html',
   styleUrl: './chat-pdf.component.scss'

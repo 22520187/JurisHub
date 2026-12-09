@@ -1,97 +1,82 @@
+$emerald-900: #05443e;
+$emerald-800: #065f56;
+$emerald-50: #ecfdf5;
+$gold-600: #b8872b;
+$ink-950: #09101d;
+
 .post-detail-wrapper {
-  background-color: #f8fafc;
+  background:
+    radial-gradient(600px circle at 15% 0%, rgba(16, 185, 129, 0.06), transparent 60%),
+    var(--jh-bg-pearl);
   min-height: calc(100vh - 120px);
 
   .container {
-    max-width: 1140px;
+    max-width: 1120px;
   }
 }
 
-// ==========================================
-// Post Header Section
-// ==========================================
 .post-header-section {
   .hover-teal {
     transition: color 0.2s ease;
     &:hover {
-      color: #0b5952 !important;
+      color: $emerald-800 !important;
     }
   }
 
   .post-main-title {
-    font-size: 1.55rem;
-    font-weight: 700;
-    color: #111827;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-
-    @media (min-width: 768px) {
-      font-size: 1.75rem;
-    }
+    font-size: clamp(1.55rem, 2.6vw, 2rem);
+    font-weight: 800;
+    color: $ink-950;
+    line-height: 1.32;
+    letter-spacing: -0.025em;
   }
 
   .post-meta-bar {
     font-size: 0.875rem;
-    color: #6b7280;
+    color: #64748b;
 
     .meta-dot {
-      color: #9ca3af;
-      font-size: 0.75rem;
+      color: #94a3b8;
     }
-  }
-
-  .tags-group-wrapper {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 6px;
   }
 
   .post-tag-badge {
     display: inline-block;
-    padding: 2px 10px;
-    font-size: 0.775rem;
-    font-weight: 500;
-    color: #374151;
-    background-color: #f3f4f6;
-    border: 1px solid #e5e7eb;
-    border-radius: 9999px;
-    line-height: 1.4;
-    transition: all 0.2s ease;
-
-    &:hover {
-      background-color: #e5e7eb;
-      color: #111827;
-    }
+    padding: 3px 11px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: $emerald-800;
+    background-color: $emerald-50;
+    border: 1px solid rgba(6, 95, 86, 0.16);
+    border-radius: 999px;
   }
 }
 
-// ==========================================
-// Post & Reply Cards Layout
-// ==========================================
 .post-content-card {
-  border: 1px solid #e5e7eb;
-  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 20px;
   background-color: #ffffff;
   overflow: hidden;
-  transition: box-shadow 0.2s ease;
+  box-shadow: 0 10px 26px -14px rgba(9, 16, 29, 0.06) !important;
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
 
   &:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    border-color: rgba(6, 95, 86, 0.2);
+    box-shadow: 0 16px 34px -14px rgba(6, 95, 86, 0.1) !important;
   }
 
-  // Author Column (Left)
   .author-col {
     width: 100%;
-    background-color: #fbfcfd;
-    border-bottom: 1px solid #f1f5f9;
+    background: linear-gradient(180deg, #fafbfd 0%, #f4f7f9 100%);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
 
     @media (min-width: 768px) {
-      width: 155px;
-      min-width: 155px;
-      max-width: 155px;
-      border-right: 1px solid #f1f5f9;
+      width: 175px;
+      min-width: 175px;
+      max-width: 175px;
+      border-right: 1px solid rgba(15, 23, 42, 0.06);
       border-bottom: none;
-      padding: 1.5rem 1rem !important;
+      padding: 1.6rem 1.1rem !important;
     }
 
     .author-avatar {
@@ -99,310 +84,230 @@
       height: 68px;
       border-radius: 50%;
       object-fit: cover;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(9, 16, 29, 0.1);
       background-color: #e2e8f0;
     }
 
     .author-name {
-      color: #111827;
-      font-size: 0.95rem;
-      font-weight: 700;
-      line-height: 1.3;
-      word-break: break-word;
+      color: $ink-950;
+      font-size: 0.94rem;
+      font-weight: 800;
     }
 
     .author-role-text {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #2563eb;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #64748b;
     }
 
     .badge-role-lawyer {
       display: inline-block;
-      padding: 2px 10px;
-      font-size: 0.75rem;
-      font-weight: 600;
+      padding: 3px 11px;
+      font-size: 0.73rem;
+      font-weight: 700;
       color: #ffffff;
-      background-color: #0b5952;
-      border-radius: 9999px;
-      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, $emerald-800, $emerald-900);
+      border: 1px solid rgba(207, 160, 67, 0.45);
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(6, 95, 86, 0.22);
     }
 
     .author-id-text {
-      font-size: 0.775rem;
-      color: #9ca3af;
+      font-family: var(--jh-font-mono);
+      font-size: 0.72rem;
+      color: #94a3b8;
       margin-top: 2px;
     }
   }
 
-  // Content Column (Right)
   .content-col {
-    padding: 1.25rem 1.5rem !important;
+    padding: 1.35rem 1.5rem !important;
 
     @media (min-width: 768px) {
-      padding: 1.5rem 2rem !important;
+      padding: 1.6rem 2rem !important;
     }
 
     .border-bottom-subtle {
-      border-bottom: 1px solid #f1f5f9;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
     }
 
     .border-top-subtle {
-      border-top: 1px solid #f1f5f9;
-    }
-
-    .content-date {
-      color: #6b7280;
-      font-size: 0.85rem;
+      border-top: 1px dashed rgba(15, 23, 42, 0.08);
     }
 
     .badge-author-tag {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: #4b5563;
-      background-color: #f3f4f6;
-      border: 1px solid #e5e7eb;
-      border-radius: 6px;
-      padding: 3px 8px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: #9a6f1e;
+      background-color: #fefaf0;
+      border: 1px solid rgba(207, 160, 67, 0.3);
+      border-radius: 999px;
+      padding: 3px 10px;
     }
 
     .btn-action-text {
       background: none;
       border: none;
       padding: 0;
-      font-size: 0.85rem;
-      color: #6b7280;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #64748b;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: color 0.15s ease;
 
       &:hover {
-        color: #0b5952;
+        color: $emerald-800;
       }
 
       &.active {
-        color: #d97706;
+        color: $gold-600;
       }
     }
 
     .btn-reply-action {
-      background: none;
-      border: none;
-      padding: 4px 8px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: #4b5563;
+      background: #fafbfd;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      border-radius: 4px;
+      border-radius: 9px;
       transition: all 0.15s ease;
 
       &:hover {
-        color: #0b5952;
-        background-color: #f0fdfa;
+        color: $emerald-800;
+        border-color: rgba(6, 95, 86, 0.25);
+        background-color: $emerald-50;
       }
     }
 
     .post-body-text {
-      color: #1f2937;
-      font-size: 0.95rem;
-      line-height: 1.7;
+      color: #1e293b;
+      font-size: 0.96rem;
+      line-height: 1.75;
 
       &.whitespace-pre-wrap {
         white-space: pre-wrap;
       }
     }
-
-    .post-card-footer {
-      color: #6b7280;
-      font-size: 0.825rem;
-    }
   }
 }
 
-// ==========================================
-// Reply Editor Section (Screenshot 3 & 4)
-// ==========================================
 .reply-editor-wrapper {
   .editor-heading {
     font-size: 1.25rem;
-    color: #111827;
+    color: $ink-950;
   }
 
-  // Orange Quote Banner
   .replying-banner {
-    background-color: #fff8f0;
-    border-left: 4px solid #ea580c;
-    border-radius: 4px;
+    background-color: #fefaf0;
+    border-left: 4px solid $gold-600;
+    border-radius: 12px;
 
     .replying-author-label {
       font-size: 0.875rem;
-      color: #ea580c;
-
-      strong {
-        color: #c2410c;
-      }
-    }
-
-    .replying-snippet {
-      color: #4b5563;
-      line-height: 1.4;
+      color: #9a6f1e;
     }
 
     .btn-close-reply {
       background: none;
       border: none;
-      color: #ea580c;
+      color: #9a6f1e;
       cursor: pointer;
-      padding: 2px 6px;
-      font-size: 1rem;
-      opacity: 0.8;
-      transition: opacity 0.15s ease;
-
-      &:hover {
-        opacity: 1;
-      }
     }
   }
 
-  // Editor Card Box
   .editor-box-card {
-    border: 1px solid #e5e7eb;
-    border-radius: 8px;
+    border: 1.5px solid rgba(15, 23, 42, 0.1);
+    border-radius: 18px !important;
     background-color: #ffffff;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 8px 24px -12px rgba(9, 16, 29, 0.06);
 
     &:focus-within {
-      border-color: #0b5952;
-      box-shadow: 0 0 0 3px rgba(11, 89, 82, 0.12);
+      border-color: $emerald-800;
+      box-shadow: 0 0 0 4px rgba(6, 95, 86, 0.09);
     }
   }
 
-  // Toolbar
   .editor-toolbar {
-    background-color: #fdfdfd;
-    border-bottom: 1px solid #e5e7eb;
+    background-color: #fafbfd;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
 
     .toolbar-btn {
       background: none;
       border: none;
       padding: 4px 8px;
       font-size: 0.875rem;
-      color: #4b5563;
-      border-radius: 4px;
+      color: #475569;
+      border-radius: 7px;
       cursor: pointer;
-      min-width: 28px;
-      height: 28px;
+      min-width: 30px;
+      height: 30px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all 0.15s ease;
 
       &:hover {
-        background-color: #f3f4f6;
-        color: #111827;
-      }
-
-      &:active {
-        background-color: #e5e7eb;
+        background-color: #eef2f6;
+        color: $ink-950;
       }
     }
   }
 
-  // Textarea
   .editor-textarea {
     font-size: 0.95rem;
-    line-height: 1.6;
-    color: #1f2937;
+    line-height: 1.65;
+    color: #1e293b;
     background-color: transparent;
-    border: none;
-    border-radius: 0;
     box-shadow: none !important;
-
-    &:focus {
-      outline: none;
-      box-shadow: none;
-    }
-
-    &::placeholder {
-      color: #9ca3af;
-      font-size: 0.9rem;
-    }
   }
 
-  // Buttons
   .btn-cancel-action {
     background-color: #ffffff;
-    border: 1px solid #d1d5db;
-    color: #374151;
-    font-weight: 500;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    color: #334155;
+    font-weight: 600;
     font-size: 0.9rem;
-    border-radius: 6px;
-    transition: all 0.15s ease;
-
-    &:hover {
-      background-color: #f9fafb;
-      border-color: #9ca3af;
-    }
+    border-radius: 11px;
   }
 
   .btn-submit-reply {
-    background-color: #0b5952;
-    border: 1px solid #0b5952;
+    background: linear-gradient(135deg, $emerald-800, $emerald-900);
+    border: none;
     color: #ffffff;
     font-weight: 600;
     font-size: 0.9rem;
-    border-radius: 6px;
-    box-shadow: 0 2px 6px rgba(11, 89, 82, 0.2);
-    transition: all 0.15s ease;
+    border-radius: 11px;
+    box-shadow: 0 6px 16px rgba(6, 95, 86, 0.25);
 
     &:hover:not(:disabled) {
-      background-color: #073f3a;
-      border-color: #073f3a;
-      box-shadow: 0 4px 10px rgba(11, 89, 82, 0.25);
+      background: #0b7a6e;
     }
 
     &:disabled {
-      opacity: 0.65;
+      opacity: 0.55;
       cursor: not-allowed;
     }
   }
 }
 
-// ==========================================
-// Report Modal & Utilities
-// ==========================================
 .modal-backdrop-custom {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
+  inset: 0;
+  background-color: rgba(9, 16, 29, 0.45);
   z-index: 1050;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 1rem;
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(4px);
 
   .modal-box-card {
     width: 100%;
     max-width: 480px;
-    animation: modalFadeIn 0.2s ease-out;
-  }
-}
-
-@keyframes modalFadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
+    border-radius: 20px !important;
   }
 }

@@ -2,13 +2,13 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { CustomInputComponent, CheckboxComponent, ButtonComponent } from '../../../shared/components';
+import { CustomInputComponent, CheckboxComponent, Legal3dSceneComponent } from '../../../shared/components';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterModule, CustomInputComponent, CheckboxComponent, ButtonComponent],
+  imports: [CommonModule, ReactiveFormsModule, RouterModule, CustomInputComponent, CheckboxComponent, Legal3dSceneComponent],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss'
 })

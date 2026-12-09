@@ -1,381 +1,419 @@
 <div class="forum-page-wrapper">
-    <section class="forum-header-section py-4">
-        <div class="container">
-            <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
-                <!-- Title & Subtitle -->
-                <div>
-                    <h1 class="forum-main-heading mb-1">Diễn đàn Pháp luật</h1>
-                    <p class="forum-subheading text-muted mb-0">Trao đổi, hỏi đáp và cập nhật kiến thức về luật pháp</p>
-                </div>
-
-                <!-- Search Bar & Create Topic Button -->
-                <div class="d-flex align-items-center gap-3">
-                    <div class="forum-search-box position-relative">
-                        <i class="bi bi-search search-icon"></i>
-                        <input type="text" class="form-control forum-search-input" placeholder="Tìm kiếm chủ đề..."
-                            [(ngModel)]="searchKeyword" (keyup.enter)="loadPosts()" />
-                    </div>
-
-                    <app-button label="+ Tạo chủ đề mới" variant="custom" size="md" [customStyle]="{
-              backgroundColor: '#053b37',
-              backgroundColorHover: '#032623',
-              color: '#ffffff',
-              borderRadius: '8px',
-              fontWeight: '600',
-              height: '42px',
-              minWidth: '150px',
-              fontSize: '14px',
-              boxShadow: '0 2px 6px rgba(5, 59, 55, 0.2)'
-            }" (btnClick)="openCreateModal()">
-                    </app-button>
-                </div>
-            </div>
+  <!-- EDITORIAL FORUM HERO HEADER -->
+  <section class="forum-header-section position-relative overflow-hidden py-4 py-lg-5 mb-4">
+    <div class="forum-grid-bg jh-architectural-grid"></div>
+    <div class="container position-relative z-1">
+      <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-4">
+        <div>
+          <div class="jh-eyebrow-pill mb-2">
+            <span class="eyebrow-dot"></span>
+            <span>Cộng đồng Pháp lý & Kiểm duyệt AI</span>
+          </div>
+          <h1 class="forum-main-heading mb-2">
+            Diễn đàn <span class="jh-serif-accent">Hỏi đáp Pháp luật</span>
+          </h1>
+          <p class="forum-subheading mb-0">
+            Trao đổi tình huống thực tiễn, tham vấn ý kiến Luật sư và chia sẻ kiến thức pháp lý chính thống.
+          </p>
         </div>
-    </section>
 
-    <!-- ========================================================================= -->
-    <!-- 3. MAIN CONTENT (2 Columns)                                               -->
-    <!-- ========================================================================= -->
-    <main class="forum-main-content pb-5">
-        <div class="container">
-            <div class="row g-4">
+        <!-- Search Bar & Create Topic CTA -->
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div class="forum-search-box position-relative flex-grow-1">
+            <i class="bi bi-search search-icon"></i>
+            <input
+              type="text"
+              class="form-control forum-search-input"
+              placeholder="Tìm kiếm chủ đề thảo luận..."
+              [(ngModel)]="searchKeyword"
+              (keyup.enter)="loadPosts()" />
+          </div>
 
-                <!-- ==================== LEFT COLUMN ==================== -->
-                <div class="col-lg-8">
-
-                    <!-- CARD: Bài viết mới nhất -->
-                    <div class="forum-card p-4 mb-4">
-                        <h2 class="forum-card-title mb-4">Bài viết mới nhất</h2>
-
-                        <!-- Filter Controls Row -->
-                        <div class="filter-controls-grid d-flex flex-wrap align-items-center gap-3 mb-3">
-                            <!-- Danh mục -->
-                            <div class="filter-group d-flex align-items-center gap-2">
-                                <span class="filter-label text-muted">Danh mục:</span>
-                                <div class="filter-select-wrapper" style="width: 200px;">
-                                    <app-select-dropdown [options]="categoryOptions" [(ngModel)]="selectedCategory" (ngModelChange)="loadPosts()">
-                                    </app-select-dropdown>
-                                </div>
-                            </div>
-
-                            <!-- Sắp xếp -->
-                            <div class="filter-group d-flex align-items-center gap-2">
-                                <span class="filter-label text-muted">Sắp xếp:</span>
-                                <div class="filter-select-wrapper" style="width: 200px;">
-                                    <app-select-dropdown [options]="sortOptions" [(ngModel)]="selectedSort" (ngModelChange)="loadPosts()">
-                                    </app-select-dropdown>
-                                </div>
-                            </div>
-
-                            <!-- Thời gian -->
-                            <div class="filter-group d-flex align-items-center gap-2 ms-auto">
-                                <span class="filter-label text-muted">Thời gian:</span>
-                                <div class="filter-select-wrapper" style="width: 150px;">
-                                    <app-select-dropdown [options]="timeOptions" [(ngModel)]="selectedTime" (ngModelChange)="loadPosts()">
-                                    </app-select-dropdown>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Quick Filter Pills -->
-                        <div class="quick-filters-row d-flex align-items-center gap-2 mb-4">
-                            <span class="filter-label text-muted">Lọc nhanh:</span>
-                            <button type="button" class="quick-filter-pill" [class.active]="isPinnedActive"
-                                (click)="toggleQuickFilter('pinned')">
-                                📌 Ghim
-                            </button>
-                            <button type="button" class="quick-filter-pill" [class.active]="isHotActive"
-                                (click)="toggleQuickFilter('hot')">
-                                🔥 Hot
-                            </button>
-                            <button type="button" class="quick-filter-pill" [class.active]="isLawyerAnsweredActive"
-                                (click)="toggleQuickFilter('lawyer')">
-                                👨‍⚖️ Luật sư trả lời
-                            </button>
-
-                            <!-- Hiển thị -->
-                            <div class="filter-group d-flex align-items-center gap-2 ms-auto">
-                                <span class="filter-label text-muted">Hiển thị:</span>
-                                <div class="filter-select-wrapper" style="width: 150px;">
-                                    <app-select-dropdown [options]="limitOptions" [(ngModel)]="selectedLimit" (ngModelChange)="loadPosts()">
-                                    </app-select-dropdown>
-                                </div>
-                            </div>
-                        </div>
-
-                        <hr class="forum-divider my-4" />
-
-                        <!-- Posts List / Empty State -->
-                        @if (posts.length === 0) {
-                        <div class="empty-state-container text-center py-5 text-muted">
-                            <p class="mb-0">Chưa có bài viết nào</p>
-                        </div>
-                        } @else {
-                        <div class="posts-list d-flex flex-column gap-3">
-                            @for (post of posts; track post.id) {
-                            <div class="post-item p-3 border rounded" style="cursor: pointer;" (click)="navigateToPost(post)">
-                                <div class="d-flex align-items-center justify-content-between mb-2">
-                                    <tellerapp-badge [color]="'blue'">{{ getCategoryName(post.category) }}</tellerapp-badge>
-                                    <span class="text-muted small">{{ post.createdAt }}</span>
-                                </div>
-                                <h5 class="post-title fw-bold text-dark mb-2">
-                                    <a [routerLink]="['/forum/categories', getCategorySlug(post), 'posts', post.slug || post.id]"
-                                       (click)="$event.stopPropagation()"
-                                       class="text-decoration-none text-dark hover-teal">
-                                        {{ post.title }}
-                                    </a>
-                                </h5>
-                                <div class="d-flex align-items-center justify-content-between text-muted small">
-                                    <span>Đăng bởi: <strong>{{ getAuthorName(post.author) }}</strong></span>
-                                    <div class="d-flex gap-3">
-                                        <span><i class="bi bi-chat-left-text me-1"></i> {{ post.replyCount != null ? post.replyCount : post.repliesCount }} trả
-                                            lời</span>
-                                        <span><i class="bi bi-eye me-1"></i> {{ post.view != null ? post.view : post.viewsCount }} lượt xem</span>
-                                    </div>
-                                </div>
-                            </div>
-                            }
-                        </div>
-                        }
-
-                        <hr class="forum-divider my-4" />
-
-                        <!-- Pagination Bar -->
-                        <div class="d-flex align-items-center justify-content-between small text-muted">
-                            <span>Hiển thị {{ posts.length > 0 ? 1 : 0 }} đến {{ posts.length }} trong {{ totalResults
-                                }} kết quả</span>
-                            <div class="pagination-nav-group d-flex align-items-center gap-1">
-                                <button type="button" class="btn-page-arrow" disabled>
-                                    <i class="bi bi-chevron-left"></i>
-                                </button>
-                                <button type="button" class="btn-page-number active">
-                                    1
-                                </button>
-                                <button type="button" class="btn-page-arrow" disabled>
-                                    <i class="bi bi-chevron-right"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- SECTION: Danh mục Diễn đàn -->
-                    <div class="mb-5">
-                        <h2 class="section-title mb-4">Danh mục Diễn đàn</h2>
-                        @if (categoriesList.length === 0) {
-                            <div class="forum-card p-5 text-center text-muted">
-                                <p class="mb-0">Đang tải danh mục...</p>
-                            </div>
-                        } @else {
-                            <div class="categories-list-container d-flex flex-column gap-3">
-                                @for (cat of categoriesList; track cat.id) {
-                                    <div class="forum-card p-3 p-md-4 category-item-card">
-                                        <div class="row align-items-center g-3">
-                                            <!-- Category Icon & Info -->
-                                            <div class="col-12 col-md-6 d-flex align-items-center gap-3">
-                                                <div class="category-icon-box flex-shrink-0 d-flex align-items-center justify-content-center">
-                                                    {{ cat.icon || '📁' }}
-                                                </div>
-                                                <div class="category-info">
-                                                    <h4 class="category-title mb-1 fw-bold fs-6">
-                                                        <a [routerLink]="['/forum']" (click)="selectCategoryBySlug(cat.slug)" class="text-decoration-none text-dark hover-teal">
-                                                            {{ cat.name }}
-                                                        </a>
-                                                    </h4>
-                                                    <p class="category-description text-muted small mb-0 text-truncate-2">
-                                                        {{ cat.description }}
-                                                    </p>
-                                                </div>
-                                            </div>
-
-                                            <!-- Stats -->
-                                            <div class="col-6 col-md-3 d-flex align-items-center justify-content-around text-center">
-                                                <div>
-                                                    <div class="cat-stat-number fw-bold">{{ cat.threadCount != null ? cat.threadCount : 0 }}</div>
-                                                    <div class="cat-stat-label text-muted small">Chủ đề</div>
-                                                </div>
-                                                <div>
-                                                    <div class="cat-stat-number fw-bold">{{ cat.postCount != null ? cat.postCount : 0 }}</div>
-                                                    <div class="cat-stat-label text-muted small">Trả lời</div>
-                                                </div>
-                                            </div>
-
-                                            <!-- Last Post Info -->
-                                            <div class="col-6 col-md-3">
-                                                @if (cat.lastPost) {
-                                                    <div class="d-flex align-items-center gap-2">
-                                                        <img [src]="cat.lastPost.authorAvatar || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100'"
-                                                             [alt]="cat.lastPost.authorName"
-                                                             class="rounded-circle last-post-avatar flex-shrink-0" />
-                                                        <div class="last-post-content overflow-hidden">
-                                                            <h6 class="last-post-title text-truncate mb-0 fs-7">
-                                                                <a [routerLink]="['/forum/categories', cat.slug, 'posts', cat.lastPost.slug]" class="text-decoration-none text-dark hover-teal">
-                                                                    {{ cat.lastPost.title }}
-                                                                </a>
-                                                            </h6>
-                                                            <div class="last-post-meta text-muted small text-truncate">
-                                                                {{ cat.lastPost.authorName }} • {{ formatRelativeTime(cat.lastPost.createdAt) }}
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                } @else {
-                                                    <span class="text-muted small">Chưa có bài viết</span>
-                                                }
-                                            </div>
-                                        </div>
-                                    </div>
-                                }
-                            </div>
-                        }
-                    </div>
-
-                    <!-- CARD: Thống kê diễn đàn -->
-                    <div class="forum-card p-4">
-                        <h2 class="forum-card-title mb-4">Thống kê diễn đàn</h2>
-                        <div class="row text-center g-3">
-                            <div class="col-6 col-sm-3">
-                                <div class="stat-highlight-number">{{ statsData.totalMembers }}</div>
-                                <div class="stat-highlight-label text-muted small">Thành viên</div>
-                            </div>
-                            <div class="col-6 col-sm-3">
-                                <div class="stat-highlight-number">{{ statsData.totalTopics }}</div>
-                                <div class="stat-highlight-label text-muted small">Chủ đề</div>
-                            </div>
-                            <div class="col-6 col-sm-3">
-                                <div class="stat-highlight-number">{{ statsData.totalPosts }}</div>
-                                <div class="stat-highlight-label text-muted small">Bài viết</div>
-                            </div>
-                            <div class="col-6 col-sm-3">
-                                <div class="stat-highlight-number">{{ onlineUsersCount }}</div>
-                                <div class="stat-highlight-label text-muted small">Đang online</div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-                <!-- ==================== RIGHT COLUMN (Sidebar) ==================== -->
-                <div class="col-lg-4">
-                    <aside class="forum-sidebar d-flex flex-column gap-4">
-
-                        <!-- Card 1: Đang trực tuyến -->
-                        <div class="forum-card p-4">
-                            <h3 class="forum-card-title mb-3">Đang trực tuyến</h3>
-                            <hr class="forum-divider mb-3" />
-                            <p class="text-muted small mb-0">Tổng số người đang online: {{ onlineUsersCount }}</p>
-                        </div>
-
-                        <!-- Card 2: Chủ đề phổ biến -->
-                        <div class="forum-card p-4">
-                            <h3 class="forum-card-title mb-3">Chủ đề phổ biến</h3>
-                            <hr class="forum-divider mb-3" />
-                            @if (popularTopics.length === 0) {
-                                <p class="text-muted small mb-0">Chưa có chủ đề phổ biến</p>
-                            } @else {
-                                <div class="popular-topics-list d-flex flex-column gap-3">
-                                    @for (topic of popularTopics; track topic.id) {
-                                        <div class="popular-topic-item d-flex align-items-center justify-content-between gap-2">
-                                            <div class="topic-info overflow-hidden">
-                                                <h6 class="topic-title text-truncate mb-1">
-                                                    <a [routerLink]="['/forum/categories', topic.categorySlug, 'posts', topic.slug]" class="text-decoration-none text-dark hover-teal">
-                                                        {{ topic.title }}
-                                                    </a>
-                                                </h6>
-                                                <div class="topic-meta text-muted small">
-                                                    {{ topic.views }} lượt xem • {{ topic.replyCount }} trả lời
-                                                </div>
-                                            </div>
-                                            <div class="topic-badge-icon flex-shrink-0">
-                                                <span class="badge-flame">🔥</span>
-                                            </div>
-                                        </div>
-                                    }
-                                </div>
-                            }
-                        </div>
-
-                        <!-- Card 3: Chuyên mục sôi nổi -->
-                        <div class="forum-card p-4">
-                            <h3 class="forum-card-title mb-3">Chuyên mục sôi nổi</h3>
-                            <hr class="forum-divider mb-3" />
-                            @if (categoryStats.length === 0) {
-                                <p class="text-muted small mb-0">Chưa có dữ liệu</p>
-                            } @else {
-                                <div class="category-stats-list d-flex flex-column gap-2">
-                                    @for (cat of categoryStats; track cat.id) {
-                                        <div class="category-stat-row d-flex align-items-center justify-content-between py-1 px-2 rounded cursor-pointer"
-                                             (click)="selectCategoryBySlug(cat.slug)">
-                                            <div class="d-flex align-items-center gap-2">
-                                                <span class="cat-icon">{{ cat.icon }}</span>
-                                                <span class="cat-name fw-medium">{{ cat.name }}</span>
-                                            </div>
-                                            <span class="cat-count text-muted small">{{ cat.topicCount }}</span>
-                                        </div>
-                                    }
-                                </div>
-                            }
-                        </div>
-
-                        <!-- Card 4: Thống kê nhanh -->
-                        <div class="forum-card p-4">
-                            <h3 class="forum-card-title mb-3">Thống kê nhanh</h3>
-                            <hr class="forum-divider mb-3" />
-                            <div class="quick-stats-list d-flex flex-column gap-2 text-muted small">
-                                <div class="d-flex justify-content-between">
-                                    <span>Chủ đề mới hôm nay:</span>
-                                    <span class="fw-semibold text-dark">{{ statsData.topicsToday || 0 }}</span>
-                                </div>
-                                <div class="d-flex justify-content-between">
-                                    <span>Bài viết mới hôm nay:</span>
-                                    <span class="fw-semibold text-dark">{{ statsData.postsToday || 0 }}</span>
-                                </div>
-                                <div class="d-flex justify-content-between">
-                                    <span>Thành viên mới hôm nay:</span>
-                                    <span class="fw-semibold text-dark">{{ statsData.membersToday || 0 }}</span>
-                                </div>
-                                <hr class="my-2 forum-divider" />
-                                <div class="d-flex justify-content-between">
-                                    <span>Tổng chủ đề:</span>
-                                    <span class="fw-semibold text-dark">{{ statsData.totalTopics }}</span>
-                                </div>
-                                <div class="d-flex justify-content-between">
-                                    <span>Tổng bài viết:</span>
-                                    <span class="fw-semibold text-dark">{{ statsData.totalPosts }}</span>
-                                </div>
-                                <div class="d-flex justify-content-between">
-                                    <span>Tổng thành viên:</span>
-                                    <span class="fw-semibold text-dark">{{ statsData.totalMembers }}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 5: Tags phổ biến -->
-                        <div class="forum-card p-4">
-                            <h3 class="forum-card-title mb-3">Tags phổ biến</h3>
-                            <hr class="forum-divider mb-3" />
-                            @if (popularTags.length === 0) {
-                                <p class="text-muted small mb-0">Chưa có tags</p>
-                            } @else {
-                                <div class="popular-tags-cloud d-flex flex-wrap gap-2">
-                                    @for (tagItem of popularTags; track tagItem.tag) {
-                                        <button type="button" class="btn-tag-pill" (click)="filterByTag(tagItem.tag)">
-                                            {{ tagItem.tag }}
-                                        </button>
-                                    }
-                                </div>
-                            }
-                        </div>
-
-                    </aside>
-                </div>
-
-            </div>
+          <button type="button" class="jh-btn-primary" (click)="openCreateModal()">
+            <i class="bi bi-plus-lg"></i>
+            <span>Tạo chủ đề mới</span>
+          </button>
         </div>
-    </main>
+      </div>
+    </div>
+  </section>
 
+  <!-- MAIN CONTENT (2 Columns) -->
+  <main class="forum-main-content pb-5">
+    <div class="container">
+      <div class="row g-4">
 
+        <!-- LEFT COLUMN -->
+        <div class="col-lg-8">
+          <!-- CARD: Bài viết mới nhất -->
+          <div class="forum-card p-4 mb-4">
+            <div class="d-flex align-items-center justify-content-between mb-4">
+              <div class="d-flex align-items-center gap-2">
+                <span class="card-title-orb"><i class="bi bi-chat-square-text"></i></span>
+                <h2 class="forum-card-title mb-0">Thảo luận mới nhất</h2>
+              </div>
+              <span class="results-count-pill jh-mono">{{ totalResults }} chủ đề</span>
+            </div>
 
-    <!-- Scroll to top -->
-    <tellerapp-scroll-to-top></tellerapp-scroll-to-top>
+            <!-- Filter Controls Row -->
+            <div class="filter-controls-grid d-flex flex-wrap align-items-center gap-3 mb-3">
+              <div class="filter-group d-flex align-items-center gap-2">
+                <span class="filter-label">Danh mục:</span>
+                <div class="filter-select-wrapper" style="width: 195px;">
+                  <app-select-dropdown
+                    [options]="categoryOptions"
+                    [(ngModel)]="selectedCategory"
+                    (ngModelChange)="loadPosts()">
+                  </app-select-dropdown>
+                </div>
+              </div>
 
+              <div class="filter-group d-flex align-items-center gap-2">
+                <span class="filter-label">Sắp xếp:</span>
+                <div class="filter-select-wrapper" style="width: 185px;">
+                  <app-select-dropdown
+                    [options]="sortOptions"
+                    [(ngModel)]="selectedSort"
+                    (ngModelChange)="loadPosts()">
+                  </app-select-dropdown>
+                </div>
+              </div>
+
+              <div class="filter-group d-flex align-items-center gap-2 ms-lg-auto">
+                <span class="filter-label">Thời gian:</span>
+                <div class="filter-select-wrapper" style="width: 145px;">
+                  <app-select-dropdown
+                    [options]="timeOptions"
+                    [(ngModel)]="selectedTime"
+                    (ngModelChange)="loadPosts()">
+                  </app-select-dropdown>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Filter Pills -->
+            <div class="quick-filters-row d-flex flex-wrap align-items-center gap-2 mb-4">
+              <span class="filter-label me-1">Lọc nhanh:</span>
+              <button
+                type="button"
+                class="quick-filter-pill"
+                [class.active]="isPinnedActive"
+                (click)="toggleQuickFilter('pinned')">
+                <i class="bi bi-pin-angle-fill me-1"></i>Ghim
+              </button>
+              <button
+                type="button"
+                class="quick-filter-pill"
+                [class.active]="isHotActive"
+                (click)="toggleQuickFilter('hot')">
+                <i class="bi bi-fire me-1 text-danger"></i>Sôi nổi
+              </button>
+              <button
+                type="button"
+                class="quick-filter-pill"
+                [class.active]="isLawyerAnsweredActive"
+                (click)="toggleQuickFilter('lawyer')">
+                <i class="bi bi-patch-check-fill me-1 text-emerald"></i>Luật sư trả lời
+              </button>
+
+              <div class="filter-group d-flex align-items-center gap-2 ms-auto">
+                <span class="filter-label">Hiển thị:</span>
+                <div class="filter-select-wrapper" style="width: 135px;">
+                  <app-select-dropdown
+                    [options]="limitOptions"
+                    [(ngModel)]="selectedLimit"
+                    (ngModelChange)="loadPosts()">
+                  </app-select-dropdown>
+                </div>
+              </div>
+            </div>
+
+            <hr class="forum-divider my-4" />
+
+            <!-- Posts List -->
+            @if (posts.length === 0) {
+              <div class="empty-state-container text-center py-5">
+                <div class="empty-forum-orb mx-auto mb-3">
+                  <i class="bi bi-chat-square-dots"></i>
+                </div>
+                <h6 class="fw-bold text-dark mb-1">Chưa có bài viết nào trong mục này</h6>
+                <p class="text-muted small mb-3">Hãy là người đầu tiên đặt câu hỏi để nhận tư vấn từ cộng đồng.</p>
+                <button type="button" class="jh-btn-secondary" (click)="openCreateModal()">
+                  <i class="bi bi-plus-lg"></i>
+                  <span>Đặt câu hỏi đầu tiên</span>
+                </button>
+              </div>
+            } @else {
+              <div class="posts-list d-flex flex-column gap-3">
+                @for (post of posts; track post.id) {
+                  <article class="post-item p-3 p-md-4" (click)="navigateToPost(post)">
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                      <tellerapp-badge [color]="'green'">{{ getCategoryName(post.category) }}</tellerapp-badge>
+                      <span class="text-muted small jh-mono" style="font-size: 0.76rem;">{{ post.createdAt }}</span>
+                    </div>
+                    <h5 class="post-title mb-2">
+                      <a
+                        [routerLink]="['/forum/categories', getCategorySlug(post), 'posts', post.slug || post.id]"
+                        (click)="$event.stopPropagation()"
+                        class="text-decoration-none post-title-link">
+                        {{ post.title }}
+                      </a>
+                    </h5>
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 text-muted small pt-2 border-top-dashed">
+                      <span class="d-inline-flex align-items-center gap-1">
+                        <i class="bi bi-person-circle text-emerald"></i>
+                        Đăng bởi <strong class="text-dark">{{ getAuthorName(post.author) }}</strong>
+                      </span>
+                      <div class="d-flex gap-3">
+                        <span>
+                          <i class="bi bi-chat-left-text me-1 text-emerald"></i>
+                          {{ post.replyCount != null ? post.replyCount : post.repliesCount }} trả lời
+                        </span>
+                        <span>
+                          <i class="bi bi-eye me-1"></i>
+                          {{ post.view != null ? post.view : post.viewsCount }} lượt xem
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                }
+              </div>
+            }
+
+            <hr class="forum-divider my-4" />
+
+            <!-- Pagination Bar -->
+            <div class="d-flex align-items-center justify-content-between small text-muted">
+              <span>Hiển thị {{ posts.length > 0 ? 1 : 0 }} – {{ posts.length }} trong {{ totalResults }} kết quả</span>
+              <div class="pagination-nav-group d-flex align-items-center gap-1">
+                <button type="button" class="btn-page-arrow" disabled>
+                  <i class="bi bi-chevron-left"></i>
+                </button>
+                <button type="button" class="btn-page-number active">1</button>
+                <button type="button" class="btn-page-arrow" disabled>
+                  <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION: Danh mục Diễn đàn -->
+          <div class="mb-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <i class="bi bi-grid-1x2 text-emerald fs-5"></i>
+              <h2 class="section-title mb-0">Chuyên mục Pháp luật</h2>
+            </div>
+
+            @if (categoriesList.length === 0) {
+              <div class="forum-card p-5 text-center text-muted">
+                <p class="mb-0">Đang tải danh mục chuyên ngành...</p>
+              </div>
+            } @else {
+              <div class="categories-list-container d-flex flex-column gap-3">
+                @for (cat of categoriesList; track cat.id) {
+                  <div class="forum-card p-3 p-md-4 category-item-card">
+                    <div class="row align-items-center g-3">
+                      <div class="col-12 col-md-6 d-flex align-items-center gap-3">
+                        <div class="category-icon-box flex-shrink-0 d-flex align-items-center justify-content-center">
+                          {{ cat.icon || '⚖️' }}
+                        </div>
+                        <div class="category-info">
+                          <h4 class="category-title mb-1 fw-bold">
+                            <a
+                              [routerLink]="['/forum']"
+                              (click)="selectCategoryBySlug(cat.slug)"
+                              class="text-decoration-none text-dark hover-teal">
+                              {{ cat.name }}
+                            </a>
+                          </h4>
+                          <p class="category-description text-muted small mb-0 text-truncate-2">
+                            {{ cat.description }}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div class="col-6 col-md-3 d-flex align-items-center justify-content-around text-center">
+                        <div>
+                          <div class="cat-stat-number fw-bold">{{ cat.threadCount != null ? cat.threadCount : 0 }}</div>
+                          <div class="cat-stat-label text-muted small">Chủ đề</div>
+                        </div>
+                        <div>
+                          <div class="cat-stat-number fw-bold">{{ cat.postCount != null ? cat.postCount : 0 }}</div>
+                          <div class="cat-stat-label text-muted small">Trả lời</div>
+                        </div>
+                      </div>
+
+                      <div class="col-6 col-md-3">
+                        @if (cat.lastPost) {
+                          <div class="d-flex align-items-center gap-2">
+                            <img
+                              [src]="cat.lastPost.authorAvatar || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100'"
+                              [alt]="cat.lastPost.authorName"
+                              class="rounded-circle last-post-avatar flex-shrink-0" />
+                            <div class="last-post-content overflow-hidden">
+                              <h6 class="last-post-title text-truncate mb-0">
+                                <a
+                                  [routerLink]="['/forum/categories', cat.slug, 'posts', cat.lastPost.slug]"
+                                  class="text-decoration-none text-dark hover-teal">
+                                  {{ cat.lastPost.title }}
+                                </a>
+                              </h6>
+                              <div class="last-post-meta text-muted small text-truncate">
+                                {{ cat.lastPost.authorName }} • {{ formatRelativeTime(cat.lastPost.createdAt) }}
+                              </div>
+                            </div>
+                          </div>
+                        } @else {
+                          <span class="text-muted small">Chưa có bài viết</span>
+                        }
+                      </div>
+                    </div>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- CARD: Thống kê diễn đàn -->
+          <div class="forum-card p-4">
+            <h2 class="forum-card-title mb-4">Toàn cảnh Cộng đồng JurisHub</h2>
+            <div class="row text-center g-3">
+              <div class="col-6 col-sm-3">
+                <div class="stat-bento-mini p-3">
+                  <div class="stat-highlight-number">{{ statsData.totalMembers }}</div>
+                  <div class="text-muted small fw-medium">Thành viên</div>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="stat-bento-mini p-3">
+                  <div class="stat-highlight-number">{{ statsData.totalTopics }}</div>
+                  <div class="text-muted small fw-medium">Chủ đề</div>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="stat-bento-mini p-3">
+                  <div class="stat-highlight-number">{{ statsData.totalPosts }}</div>
+                  <div class="text-muted small fw-medium">Phản hồi</div>
+                </div>
+              </div>
+              <div class="col-6 col-sm-3">
+                <div class="stat-bento-mini p-3">
+                  <div class="stat-highlight-number">{{ onlineUsersCount }}</div>
+                  <div class="text-muted small fw-medium">Đang online</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN (Sidebar) -->
+        <div class="col-lg-4">
+          <aside class="forum-sidebar d-flex flex-column gap-4">
+            <!-- Card 1: Đang trực tuyến -->
+            <div class="forum-card p-4">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <h3 class="forum-card-title mb-0">Trạng thái Trực tuyến</h3>
+                <span class="online-live-badge"><span class="dot"></span>Live</span>
+              </div>
+              <p class="text-muted small mb-0">
+                Hiện có <strong class="text-dark">{{ onlineUsersCount }}</strong> thành viên & luật sư đang trực tuyến.
+              </p>
+            </div>
+
+            <!-- Card 2: Chủ đề phổ biến -->
+            <div class="forum-card p-4">
+              <h3 class="forum-card-title mb-3">Chủ đề Đáng chú ý</h3>
+              <hr class="forum-divider mb-3" />
+              @if (popularTopics.length === 0) {
+                <p class="text-muted small mb-0">Chưa có chủ đề nổi bật</p>
+              } @else {
+                <div class="popular-topics-list d-flex flex-column gap-3">
+                  @for (topic of popularTopics; track topic.id) {
+                    <div class="popular-topic-item d-flex align-items-center justify-content-between gap-2">
+                      <div class="topic-info overflow-hidden">
+                        <h6 class="topic-title text-truncate mb-1">
+                          <a
+                            [routerLink]="['/forum/categories', topic.categorySlug, 'posts', topic.slug]"
+                            class="text-decoration-none text-dark hover-teal">
+                            {{ topic.title }}
+                          </a>
+                        </h6>
+                        <div class="topic-meta text-muted small">
+                          {{ topic.views }} lượt xem • {{ topic.replyCount }} trả lời
+                        </div>
+                      </div>
+                      <span class="badge-flame flex-shrink-0"><i class="bi bi-fire text-danger"></i></span>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Card 3: Chuyên mục sôi nổi -->
+            <div class="forum-card p-4">
+              <h3 class="forum-card-title mb-3">Chuyên mục Sôi nổi</h3>
+              <hr class="forum-divider mb-3" />
+              @if (categoryStats.length === 0) {
+                <p class="text-muted small mb-0">Chưa có dữ liệu</p>
+              } @else {
+                <div class="category-stats-list d-flex flex-column gap-2">
+                  @for (cat of categoryStats; track cat.id) {
+                    <div
+                      class="category-stat-row d-flex align-items-center justify-content-between py-2 px-2 rounded-3"
+                      (click)="selectCategoryBySlug(cat.slug)">
+                      <div class="d-flex align-items-center gap-2">
+                        <span class="cat-icon">{{ cat.icon }}</span>
+                        <span class="cat-name fw-semibold">{{ cat.name }}</span>
+                      </div>
+                      <span class="cat-count jh-mono">{{ cat.topicCount }}</span>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+
+            <!-- Card 4: Thống kê nhanh -->
+            <div class="forum-card p-4">
+              <h3 class="forum-card-title mb-3">Hoạt động Hôm nay</h3>
+              <hr class="forum-divider mb-3" />
+              <div class="quick-stats-list d-flex flex-column gap-2 text-muted small">
+                <div class="d-flex justify-content-between">
+                  <span>Chủ đề mới hôm nay</span>
+                  <span class="fw-bold text-dark jh-mono">{{ statsData.topicsToday || 0 }}</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Bài viết mới hôm nay</span>
+                  <span class="fw-bold text-dark jh-mono">{{ statsData.postsToday || 0 }}</span>
+                </div>
+                <div class="d-flex justify-content-between">
+                  <span>Thành viên gia nhập</span>
+                  <span class="fw-bold text-dark jh-mono">{{ statsData.membersToday || 0 }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 5: Tags phổ biến -->
+            <div class="forum-card p-4">
+              <h3 class="forum-card-title mb-3">Từ khóa Phổ biến</h3>
+              <hr class="forum-divider mb-3" />
+              @if (popularTags.length === 0) {
+                <p class="text-muted small mb-0">Chưa có từ khóa</p>
+              } @else {
+                <div class="popular-tags-cloud d-flex flex-wrap gap-2">
+                  @for (tagItem of popularTags; track tagItem.tag) {
+                    <button type="button" class="btn-tag-pill" (click)="filterByTag(tagItem.tag)">
+                      #{{ tagItem.tag }}
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <tellerapp-scroll-to-top></tellerapp-scroll-to-top>
 </div>

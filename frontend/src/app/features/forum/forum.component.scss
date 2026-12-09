@@ -1,43 +1,62 @@
-// =============================================================================
-// Variables & Colors
-// =============================================================================
-$primary-teal: #08544e;
-$primary-teal-dark: #053b37;
-$primary-teal-hover: #032623;
-$primary-teal-subtle: #e6f4f2;
-$text-dark: #0f172a;
-$text-muted: #64748b;
-$border-color: #e2e8f0;
-$card-radius: 12px;
+$emerald-900: #05443e;
+$emerald-800: #065f56;
+$emerald-50: #ecfdf5;
+$gold-600: #b8872b;
+$ink-950: #09101d;
+$ink-900: #0f172a;
+$ink-700: #334155;
+$ink-500: #64748b;
+
+.text-emerald {
+  color: $emerald-800 !important;
+}
 
 .forum-page-wrapper {
-  background-color: #f8fafc;
+  background-color: var(--jh-bg-pearl);
   min-height: 100vh;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: $text-dark;
+  color: $ink-900;
 }
 
 // =============================================================================
-// 2. FORUM HEADER
+// FORUM EDITORIAL HEADER
 // =============================================================================
 .forum-header-section {
+  background:
+    radial-gradient(600px circle at 10% 10%, rgba(16, 185, 129, 0.08), transparent 60%),
+    radial-gradient(500px circle at 90% 20%, rgba(207, 160, 67, 0.1), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #f5f8fb 100%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+
+  .forum-grid-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
   .forum-main-heading {
-    font-size: 1.85rem;
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
     font-weight: 800;
-    color: #0f172a;
-    letter-spacing: -0.5px;
+    color: $ink-950;
+    letter-spacing: -0.03em;
+
+    .jh-serif-accent {
+      color: $emerald-800;
+      font-size: 1.08em;
+    }
   }
 
   .forum-subheading {
-    font-size: 0.95rem;
+    font-size: 0.98rem;
+    color: $ink-500;
+    max-width: 580px;
   }
 
   .forum-search-box {
-    width: 260px;
+    min-width: 270px;
 
     .search-icon {
       position: absolute;
-      left: 14px;
+      left: 15px;
       top: 50%;
       transform: translateY(-50%);
       color: #94a3b8;
@@ -46,369 +65,312 @@ $card-radius: 12px;
     }
 
     .forum-search-input {
-      height: 42px;
-      padding-left: 38px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
+      height: 46px;
+      padding-left: 40px;
+      border-radius: 13px;
+      border: 1px solid rgba(15, 23, 42, 0.1);
       font-size: 0.9rem;
       background-color: #ffffff;
+      box-shadow: 0 4px 14px rgba(9, 16, 29, 0.04);
 
       &:focus {
-        border-color: $primary-teal;
-        box-shadow: 0 0 0 3px rgba(8, 84, 78, 0.1);
+        border-color: $emerald-800;
+        box-shadow: 0 0 0 3px rgba(6, 95, 86, 0.1);
       }
     }
   }
 }
 
 // =============================================================================
-// 3. MAIN CARDS & FILTERS
+// FORUM CARDS & LISTS
 // =============================================================================
 .forum-card {
   background: #ffffff;
-  border: 1px solid $border-color;
-  border-radius: $card-radius;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 22px;
+  box-shadow: 0 10px 28px -14px rgba(9, 16, 29, 0.05);
+
+  .card-title-orb {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: $emerald-50;
+    color: $emerald-800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
 
   .forum-card-title {
-    font-size: 1.15rem;
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: $ink-950;
+  }
+
+  .results-count-pill {
+    font-size: 0.74rem;
     font-weight: 700;
-    color: #0f172a;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #f3f6f9;
+    color: $ink-700;
   }
 }
 
 .section-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #0f172a;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: $ink-950;
 }
 
 .filter-label {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: #475569;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: $ink-500;
   white-space: nowrap;
 }
 
 .quick-filter-pill {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  color: #334155;
-  border-radius: 20px;
-  padding: 4px 12px;
-  font-size: 0.82rem;
-  font-weight: 500;
+  background: #fafbfd;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  color: $ink-700;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 0.81rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.18s ease;
 
   &:hover {
-    border-color: $primary-teal;
-    color: $primary-teal;
+    border-color: rgba(6, 95, 86, 0.3);
+    color: $emerald-800;
+    background: #ffffff;
   }
 
   &.active {
-    background: $primary-teal-subtle;
-    border-color: $primary-teal;
-    color: $primary-teal;
-    font-weight: 600;
+    background: $emerald-50;
+    border-color: rgba(6, 95, 86, 0.35);
+    color: $emerald-800;
+    font-weight: 700;
   }
 }
 
+.empty-forum-orb {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: #f3f6f9;
+  color: $emerald-800;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .post-item {
-  transition: all 0.2s ease;
-  background-color: #ffffff;
+  border-radius: 16px;
+  background: #fafbfd;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+
   &:hover {
-    border-color: #cbd5e1 !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    background: #ffffff;
+    border-color: rgba(6, 95, 86, 0.25);
+    box-shadow: 0 12px 26px -12px rgba(6, 95, 86, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .post-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .post-title-link {
+    color: $ink-950;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: $emerald-800;
+    }
+  }
+
+  .border-top-dashed {
+    border-top: 1px dashed rgba(15, 23, 42, 0.08);
   }
 }
 
 .hover-teal {
   transition: color 0.15s ease;
   &:hover {
-    color: $primary-teal !important;
+    color: $emerald-800 !important;
   }
 }
 
 .forum-divider {
-  border-color: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.07);
   opacity: 1;
 }
 
-// Pagination
 .pagination-nav-group {
   .btn-page-arrow {
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    color: #64748b;
-    border-radius: 6px;
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    color: $ink-500;
+    border-radius: 9px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.8rem;
     cursor: pointer;
 
     &:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
   }
 
   .btn-page-number {
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     border: 1px solid transparent;
 
     &.active {
-      background-color: #557c79;
+      background: linear-gradient(135deg, $emerald-800, $emerald-900);
       color: #ffffff;
     }
   }
 }
 
-// Stats Card
+.stat-bento-mini {
+  border-radius: 16px;
+  background: #fafbfd;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
 .stat-highlight-number {
-  font-size: 1.75rem;
+  font-size: 1.8rem;
   font-weight: 800;
-  color: #053b37;
+  color: $emerald-800;
   line-height: 1.2;
 }
 
-// =============================================================================
-// 4. CREATE TOPIC MODAL
-// =============================================================================
-.custom-topic-select,
-.custom-topic-input {
-  height: 42px;
-  border-radius: 8px;
-  border: 1px solid #cbd5e1;
-  font-size: 0.9rem;
+.online-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: $emerald-50;
+  color: $emerald-800;
+  font-size: 0.74rem;
+  font-weight: 700;
 
-  &:focus {
-    border-color: $primary-teal;
-    box-shadow: 0 0 0 3px rgba(8, 84, 78, 0.1);
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
   }
 }
 
-.editor-wrapper {
-  border: 1px solid #cbd5e1;
-
-  .editor-toolbar {
-    background-color: #f8fafc;
-
-    .btn-toolbar-action {
-      width: 28px;
-      height: 28px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      color: #475569;
-      border: 1px solid transparent;
-      border-radius: 4px;
-
-      &:hover {
-        background-color: #e2e8f0;
-        color: #0f172a;
-      }
-    }
-  }
-
-  .editor-textarea {
-    resize: vertical;
-    font-size: 0.95rem;
-
-    &:focus {
-      box-shadow: none;
-    }
-  }
-}
-
-.posting-guidelines-box {
-  background-color: #f8fafc;
-  border: 1px solid #f1f5f9;
-
-  .guidelines-title {
-    font-size: 0.85rem;
-    color: #334155;
-  }
-
-  .guidelines-list {
-    li {
-      line-height: 1.6;
-      margin-bottom: 2px;
-    }
-  }
-}
-
-.btn-close-xs {
-  font-size: 0.65rem;
-  padding: 0.25rem;
-}
-
-// Modal Container Override - Scoped to forum create modal
-::ng-deep lib-modal-custom.forum-create-modal,
-::ng-deep .forum-create-modal {
-  .modal-overlay {
-    padding: 30px 16px;
-    background-color: rgba(15, 23, 42, 0.45);
-    backdrop-filter: blur(2px);
-    overflow-y: auto;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-  }
-
-  .modal-container {
-    margin: 20px auto;
-    max-width: 580px !important;
-    width: 100% !important;
-    max-height: calc(100vh - 70px) !important;
-    border-radius: 16px !important;
-    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2) !important;
-    border: 1px solid #f1f5f9;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-
-    .modal-header {
-      background-color: #ffffff !important;
-      color: #0f172a !important;
-      border-bottom: 1px solid #f1f5f9;
-      padding: 18px 24px 14px 24px !important;
-      flex-shrink: 0;
-
-      .modal-title {
-        font-size: 1.25rem !important;
-        font-weight: 700 !important;
-        color: #0f172a !important;
-        letter-spacing: -0.2px;
-      }
-
-      .close-btn {
-        color: #64748b !important;
-        font-size: 1.5rem;
-        transition: color 0.15s ease;
-
-        &:hover {
-          color: #0f172a !important;
-        }
-      }
-    }
-
-    .modal-content {
-      padding: 20px 24px 24px 24px !important;
-      overflow-y: auto !important;
-      flex: 1 1 auto;
-      max-height: calc(100vh - 150px);
-    }
-  }
-}
-
-// =============================================================================
-// Popular Topics, Category Stats, Quick Stats, Tags & Category List Styles
-// =============================================================================
 .popular-topic-item {
   .topic-title {
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.35;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.38;
   }
+
   .topic-meta {
-    font-size: 0.775rem;
+    font-size: 0.76rem;
   }
+
   .badge-flame {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #fef2f2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: #fee2e2;
-    padding: 3px 6px;
-    border-radius: 6px;
     font-size: 0.85rem;
   }
 }
 
 .category-stat-row {
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: all 0.15s ease;
 
   &:hover {
-    background-color: #f8fafc;
-  }
-
-  .cat-icon {
-    font-size: 1rem;
+    background-color: $emerald-50;
   }
 
   .cat-name {
-    font-size: 0.875rem;
-    color: #1e293b;
+    font-size: 0.88rem;
+    color: $ink-900;
   }
 
   .cat-count {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: #64748b;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 7px;
+    background: #f3f6f9;
+    color: $ink-700;
   }
-}
-
-.quick-stats-list {
-  font-size: 0.85rem;
 }
 
 .popular-tags-cloud {
   .btn-tag-pill {
-    background-color: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 20px;
-    padding: 3px 12px;
-    font-size: 0.8rem;
-    font-weight: 500;
-    color: #334155;
+    background-color: #fafbfd;
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: $ink-700;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: all 0.18s ease;
 
     &:hover {
-      background-color: #e2e8f0;
-      color: #0f172a;
+      background-color: $emerald-50;
+      border-color: rgba(6, 95, 86, 0.25);
+      color: $emerald-800;
     }
   }
 }
 
 .category-item-card {
-  transition: all 0.2s ease;
+  transition: all 0.22s ease;
 
   &:hover {
-    border-color: #cbd5e1 !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    border-color: rgba(6, 95, 86, 0.25);
+    box-shadow: 0 14px 30px -14px rgba(6, 95, 86, 0.12);
+    transform: translateY(-2px);
   }
 
   .category-icon-box {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    background-color: #f8fafc;
-    border-radius: 10px;
+    width: 50px;
+    height: 50px;
+    min-width: 50px;
+    background: linear-gradient(135deg, $emerald-50, #fefaf0);
+    border-radius: 14px;
     font-size: 1.4rem;
-    border: 1px solid #f1f5f9;
+    border: 1px solid rgba(6, 95, 86, 0.12);
   }
 
   .category-title {
-    font-size: 0.95rem;
-    color: #0f172a;
-  }
-
-  .category-description {
-    color: #64748b;
-    line-height: 1.4;
+    font-size: 0.98rem;
+    color: $ink-950;
   }
 
   .text-truncate-2 {
@@ -419,31 +381,23 @@ $card-radius: 12px;
   }
 
   .cat-stat-number {
-    font-size: 1.05rem;
-    color: #0f172a;
-  }
-
-  .cat-stat-label {
-    font-size: 0.75rem;
-    color: #94a3b8;
+    font-size: 1.08rem;
+    color: $ink-950;
   }
 
   .last-post-avatar {
-    width: 32px;
-    height: 32px;
-    min-width: 32px;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
     object-fit: cover;
   }
 
   .last-post-title {
-    font-size: 0.825rem;
-    font-weight: 600;
-    color: #1e293b;
+    font-size: 0.83rem;
+    font-weight: 700;
   }
 
   .last-post-meta {
-    font-size: 0.75rem;
-    color: #94a3b8;
+    font-size: 0.74rem;
   }
 }
-

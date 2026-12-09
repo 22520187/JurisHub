@@ -1,0 +1,24 @@
+<div
+  #sceneContainer
+  class="legal-3d-viewport"
+  [class.variant-auth]="variant === 'auth'"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp()"
+  (pointerleave)="onPointerLeave()">
+
+  <!-- Ambient Soft Halo Backdrop behind WebGL Canvas -->
+  <div class="ambient-halo halo-emerald"></div>
+  <div class="ambient-halo halo-gold"></div>
+
+  <canvas #canvasEl class="webgl-canvas" aria-label="Mô hình 3D Cán cân Công lý và Trí tuệ Pháp lý AI"></canvas>
+
+  @if (webglUnavailable) {
+    <div class="webgl-fallback d-flex flex-column align-items-center justify-content-center">
+      <div class="fallback-emblem">
+        <i class="bi bi-shield-check"></i>
+      </div>
+      <span class="fallback-caption">JurisHub Legal AI Core</span>
+    </div>
+  }
+</div>

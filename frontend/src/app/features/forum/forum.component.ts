@@ -3,11 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import {
-  ButtonComponent,
   BadgeComponent,
   SelectDropdownComponent,
   SelectOption,
-  ModalCustomComponent,
   ScrollToTopComponent
 } from '../../shared/components';
 import { AuthService } from '../../core/services/auth.service';
@@ -54,7 +52,6 @@ export interface ForumCategory {
     CommonModule,
     FormsModule,
     RouterModule,
-    ButtonComponent,
     BadgeComponent,
     SelectDropdownComponent,
     ScrollToTopComponent

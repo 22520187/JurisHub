@@ -1,75 +1,117 @@
-<footer class="main-footer pt-5 pb-4">
+<footer class="main-footer">
   <div class="container">
-    <div class="row g-4 mb-5">
 
-      <!-- Column 1: Brand info -->
-      <div class="col-lg-4">
-        <div class="footer-brand d-flex align-items-center gap-2 mb-3">
-          <i class="bi bi-bank fs-4 text-teal"></i>
-          <span class="footer-brand-title">Juris Hub</span>
+    <!-- Editorial Pre-Footer CTA Card (Light Pearl + Emerald/Gold Glass) -->
+    <div class="footer-cta-banner p-4 p-lg-5 mb-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <div class="jh-eyebrow-pill mb-3">
+            <span class="eyebrow-dot"></span>
+            <span>Trải nghiệm Pháp lý AI Thế hệ mới</span>
+          </div>
+          <h3 class="cta-heading mb-2">
+            Giải quyết câu hỏi pháp lý & rà soát hợp đồng <span class="jh-serif-accent cta-serif">chỉ trong vài giây</span>.
+          </h3>
+          <p class="cta-desc mb-0">
+            Kết hợp kho dữ liệu văn bản pháp luật Việt Nam chuẩn xác, công nghệ RAG trích dẫn điều khoản và mạng lưới luật sư tư vấn trực tiếp.
+          </p>
         </div>
-        <p class="footer-desc text-secondary mb-0">
-          Nền tảng tư vấn pháp luật hàng đầu Việt Nam, kết nối bạn với luật sư chuyên nghiệp.
+        <div class="col-lg-5 d-flex flex-wrap justify-content-lg-end gap-3">
+          <a routerLink="/chat" class="jh-btn-primary">
+            <i class="bi bi-stars"></i>
+            <span>Trò chuyện với AI Lawyer</span>
+          </a>
+          <a routerLink="/chat-pdf" class="jh-btn-secondary">
+            <i class="bi bi-file-earmark-pdf"></i>
+            <span>Phân tích PDF</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Footer Columns -->
+    <div class="row g-4 pb-5">
+      <!-- Column 1: Brand & System Status -->
+      <div class="col-lg-4">
+        <a routerLink="/" class="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-3">
+          <div class="footer-emblem">
+            <i class="bi bi-shield-check"></i>
+          </div>
+          <span class="footer-brand-title">Juris<span>Hub</span></span>
+        </a>
+        <p class="footer-desc mb-4">
+          Nền tảng số hóa dịch vụ tư vấn pháp luật thông minh tại Việt Nam — kết hợp Trí tuệ Nhân tạo (RAG), phân tích tài liệu chuyên sâu và cộng đồng luật sư uy tín.
         </p>
+
+        <div class="system-status-pill d-inline-flex align-items-center gap-2">
+          <span class="status-dot"></span>
+          <span>Hệ thống AI RAG & Kho Luật 2026 hoạt động ổn định</span>
+        </div>
       </div>
 
-      <!-- Column 2: Dịch vụ -->
-      <div class="col-sm-6 col-lg-2 offset-lg-1">
-        <h5 class="footer-col-heading mb-3">Dịch vụ</h5>
+      <!-- Column 2: Sản phẩm cốt lõi -->
+      <div class="col-6 col-sm-4 col-lg-2 offset-lg-1">
+        <h5 class="footer-col-heading mb-3">Nền tảng</h5>
         <ul class="footer-links-list list-unstyled mb-0 d-flex flex-column gap-2">
-          <li><a href="#" (click)="$event.preventDefault()">Tư vấn pháp luật</a></li>
-          <li><a routerLink="/" fragment="latest-documents-section">Tra cứu văn bản</a></li>
-          <li><a routerLink="/forum">Hỏi đáp cộng đồng</a></li>
-          <li><a href="#" (click)="$event.preventDefault(); handleQuickAction('ai-lawyer')">AI Lawyer</a></li>
+          <li><a routerLink="/chat">Trợ lý Pháp lý AI</a></li>
+          <li><a routerLink="/chat-pdf">Phân tích Hợp đồng PDF</a></li>
+          <li><a href="#" (click)="$event.preventDefault(); scrollToSection('latest-documents-section')">Kho Văn bản Luật</a></li>
+          <li><a routerLink="/forum">Diễn đàn Cộng đồng</a></li>
+          <li><a routerLink="/message">Kết nối Luật sư 1-1</a></li>
         </ul>
       </div>
 
-      <!-- Column 3: Lĩnh vực -->
-      <div class="col-sm-6 col-lg-2">
-        <h5 class="footer-col-heading mb-3">Lĩnh vực</h5>
+      <!-- Column 3: Lĩnh vực trọng tâm -->
+      <div class="col-6 col-sm-4 col-lg-2">
+        <h5 class="footer-col-heading mb-3">Chuyên ngành</h5>
         <ul class="footer-links-list list-unstyled mb-0 d-flex flex-column gap-2">
-          <li><a href="#" (click)="$event.preventDefault()">Luật Doanh nghiệp</a></li>
-          <li><a href="#" (click)="$event.preventDefault()">Luật Lao động</a></li>
-          <li><a href="#" (click)="$event.preventDefault()">Luật Đất đai</a></li>
-          <li><a href="#" (click)="$event.preventDefault()">Luật Thuế</a></li>
+          <li><a routerLink="/forum">Luật Doanh nghiệp</a></li>
+          <li><a routerLink="/forum">Bộ máy Hành chính</a></li>
+          <li><a routerLink="/forum">Tài chính & Thuế</a></li>
+          <li><a routerLink="/forum">Đất đai & Bất động sản</a></li>
+          <li><a routerLink="/forum">Lao động & Hợp đồng</a></li>
         </ul>
       </div>
 
       <!-- Column 4: Liên hệ -->
-      <div class="col-lg-3">
-        <h5 class="footer-col-heading mb-3">Liên hệ</h5>
+      <div class="col-sm-4 col-lg-3">
+        <h5 class="footer-col-heading mb-3">Liên hệ & Hỗ trợ</h5>
         <ul class="footer-contact-list list-unstyled mb-3 d-flex flex-column gap-2">
-          <li class="d-flex align-items-center gap-2">
-            <i class="bi bi-geo-alt text-teal"></i>
-            <span>123 Đường ABC, Q.1, TP.HCM</span>
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-geo-alt"></i>
+            <span>Tòa nhà Pháp lý Số, Quận 1, TP. Hồ Chí Minh</span>
           </li>
           <li class="d-flex align-items-center gap-2">
-            <i class="bi bi-telephone text-teal"></i>
-            <span>(028) 3xxx-xxxx</span>
+            <i class="bi bi-telephone"></i>
+            <span>(028) 3822-8899</span>
           </li>
           <li class="d-flex align-items-center gap-2">
-            <i class="bi bi-envelope text-teal"></i>
-            <span>contact@legalconnect.vn</span>
+            <i class="bi bi-envelope"></i>
+            <span>contact&#64;jurishub.vn</span>
           </li>
         </ul>
 
-        <!-- Social Circles -->
         <div class="d-flex align-items-center gap-2">
-          <a href="#" (click)="$event.preventDefault()" class="social-circle-btn" aria-label="Facebook">f</a>
-          <a href="#" (click)="$event.preventDefault()" class="social-circle-btn" aria-label="LinkedIn">in</a>
-          <a href="#" (click)="$event.preventDefault()" class="social-circle-btn" aria-label="YouTube">yt</a>
+          <a href="#" (click)="$event.preventDefault()" class="social-circle-btn" aria-label="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+          <a href="#" (click)="$event.preventDefault()" class="social-circle-btn" aria-label="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+          <a href="#" (click)="$event.preventDefault()" class="social-circle-btn" aria-label="YouTube">
+            <i class="bi bi-youtube"></i>
+          </a>
         </div>
       </div>
-
     </div>
 
-    <!-- Footer Bottom Bar -->
-    <div class="footer-bottom-bar pt-4 border-top border-secondary border-opacity-25 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 text-secondary small">
-      <div>© 2024 Legal Connect. Bảo lưu mọi quyền.</div>
-      <div class="d-flex align-items-center gap-3">
-        <a href="#" (click)="$event.preventDefault()" class="text-secondary text-decoration-none hover-white">Điều khoản sử dụng</a>
-        <a href="#" (click)="$event.preventDefault()" class="text-secondary text-decoration-none hover-white">Chính sách bảo mật</a>
-        <a href="#" (click)="$event.preventDefault()" class="text-secondary text-decoration-none hover-white">Cookie</a>
+    <!-- Bottom Legal Bar -->
+    <div class="footer-bottom-bar py-4 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 small">
+      <div>© 2026 JurisHub LegalTech Vietnam. Bảo lưu mọi quyền.</div>
+      <div class="d-flex align-items-center gap-4">
+        <a href="#" (click)="$event.preventDefault()">Điều khoản sử dụng</a>
+        <a href="#" (click)="$event.preventDefault()">Bảo mật dữ liệu</a>
+        <a href="#" (click)="$event.preventDefault()">Tiêu chuẩn AI</a>
       </div>
     </div>
 
