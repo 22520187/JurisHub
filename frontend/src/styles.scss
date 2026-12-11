@@ -2,74 +2,52 @@
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
 // =============================================================================
-// JURISHUB 2.0 — LIGHT LUXURY LEGALTECH DESIGN SYSTEM
-// Palette: Pearl Ivory • Deep Emerald • Warm Champagne Gold
-// Inspired by Apple, Clerk, Notion & Harvey LegalTech
+// JURISHUB — IVO.AI EDITORIAL DESIGN SYSTEM
+// Palette: Warm Parchment Ivory • Stone Beige • Moss Olive • Lime Sage
+// Typography: IBM Plex Serif (Sturdy Editorial Serif) + Inter (Clean Sans)
 // =============================================================================
 :root {
-  // Legacy aliases preserved for compatibility
-  --primary-teal: #065f56;
-  --primary-teal-dark: #043f39;
-  --primary-teal-light: #0d8276;
-  --primary-teal-subtle: #ecfdf5;
+  --primary-teal: #576e2c;
+  --primary-teal-dark: #445721;
+  --primary-teal-light: #6b8538;
+  --primary-teal-subtle: #eff4e4;
 
-  // Core Brand Surfaces (Pearl Light)
-  --jh-bg-pearl: #fafbfd;
-  --jh-bg-alabaster: #f3f6f9;
-  --jh-bg-warm: #f9f8f5;
+  --jh-bg-pearl: #faf9f5;
+  --jh-bg-alabaster: #f2f0e8;
+  --jh-bg-stone: #ebe8de;
+  --jh-bg-warm: #f6f4ec;
   --jh-surface: #ffffff;
-  --jh-surface-glass: rgba(255, 255, 255, 0.78);
-  --jh-surface-glass-strong: rgba(255, 255, 255, 0.92);
+  --jh-surface-tinted: #f7f5ee;
 
-  // Deep Emerald Authority
-  --jh-emerald-950: #032824;
-  --jh-emerald-900: #05443e;
-  --jh-emerald-800: #065f56;
-  --jh-emerald-700: #0b7a6e;
-  --jh-emerald-600: #0d9488;
-  --jh-emerald-500: #10b981;
-  --jh-emerald-100: #d1fae5;
-  --jh-emerald-50: #ecfdf5;
+  --jh-olive-950: #253012;
+  --jh-olive-900: #3d4e1e;
+  --jh-olive-800: #4c6125;
+  --jh-olive-700: #576e2c;
+  --jh-olive-600: #6c8738;
+  --jh-olive-100: #eef4e1;
+  --jh-olive-50: #f6f9ef;
 
-  // Warm Champagne Gold / Bronze
-  --jh-gold-700: #9a6f1e;
-  --jh-gold-600: #b8872b;
-  --jh-gold-500: #cfa043;
-  --jh-gold-400: #dfc17b;
-  --jh-gold-100: #fbf1d8;
-  --jh-gold-50: #fefaf0;
+  --jh-lime-200: #dff4a0;
+  --jh-lime-300: #d1ec83;
 
-  // Editorial Ink & Borders
-  --jh-ink-950: #09101d;
-  --jh-ink-900: #0f172a;
-  --jh-ink-700: #334155;
-  --jh-ink-500: #64748b;
-  --jh-ink-400: #94a3b8;
+  --jh-ink-950: #1c1d18;
+  --jh-ink-900: #262721;
+  --jh-ink-700: #4b4c44;
+  --jh-ink-500: #6f7066;
+  --jh-ink-400: #93948a;
 
-  --jh-border-subtle: rgba(15, 23, 42, 0.06);
-  --jh-border: rgba(15, 23, 42, 0.09);
-  --jh-border-strong: rgba(6, 95, 86, 0.22);
-  --jh-border-gold: rgba(207, 160, 67, 0.32);
+  --jh-border-subtle: rgba(28, 29, 24, 0.08);
+  --jh-border: rgba(28, 29, 24, 0.12);
+  --jh-border-strong: rgba(87, 110, 44, 0.35);
 
-  // Typography
-  --jh-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --jh-font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --jh-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --jh-font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
   --jh-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  // Multi-layered Elevation Shadows
-  --jh-shadow-xs: 0 1px 2px rgba(9, 16, 29, 0.03), 0 2px 6px rgba(9, 16, 29, 0.02);
-  --jh-shadow-sm: 0 2px 4px rgba(9, 16, 29, 0.03), 0 8px 20px -4px rgba(9, 16, 29, 0.05);
-  --jh-shadow-md: 0 4px 10px -2px rgba(9, 16, 29, 0.04), 0 18px 38px -10px rgba(5, 68, 62, 0.09);
-  --jh-shadow-lg: 0 12px 24px -6px rgba(9, 16, 29, 0.06), 0 32px 64px -16px rgba(5, 68, 62, 0.14);
-  --jh-shadow-emerald: 0 10px 28px -6px rgba(6, 95, 86, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  --jh-shadow-gold: 0 10px 26px -6px rgba(184, 135, 43, 0.24);
-
-  // Radii
-  --jh-radius-sm: 10px;
-  --jh-radius-md: 16px;
-  --jh-radius-lg: 22px;
-  --jh-radius-xl: 28px;
-  --jh-radius-pill: 9999px;
+  --jh-shadow-xs: 0 1px 2px rgba(28, 29, 24, 0.04);
+  --jh-shadow-sm: 0 6px 20px -6px rgba(28, 29, 24, 0.07);
+  --jh-shadow-md: 0 16px 40px -12px rgba(28, 29, 24, 0.1);
+  --jh-shadow-lg: 0 28px 64px -18px rgba(28, 29, 24, 0.14);
 }
 
 *,
@@ -86,21 +64,22 @@ html {
 
 body {
   font-family: var(--jh-font-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
   background-color: var(--jh-bg-pearl);
   color: var(--jh-ink-900);
   margin: 0;
   padding: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  selection-background-color: var(--jh-emerald-100);
 }
 
 ::selection {
-  background: rgba(13, 148, 136, 0.16);
-  color: var(--jh-emerald-950);
+  background: var(--jh-lime-200);
+  color: var(--jh-ink-950);
 }
 
-// Refined Global Scrollbar
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -111,122 +90,125 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.24);
+  background: rgba(111, 112, 102, 0.28);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: content-box;
 
   &:hover {
-    background: rgba(6, 95, 86, 0.42);
+    background: rgba(87, 110, 44, 0.5);
     border: 2px solid transparent;
     background-clip: content-box;
   }
 }
 
 // =============================================================================
-// REUSABLE ARCHITECTURAL & 3D SURFACE UTILITIES
+// FLUID FULL-WIDTH CONTAINERS (Matching Ivo.ai on wide & ultra-wide monitors)
 // =============================================================================
+.ivo-container {
+  width: 100%;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(20px, 7vw, 130px);
+  padding-right: clamp(20px, 7vw, 130px);
+}
+
+.ivo-stage-container {
+  width: 100%;
+  max-width: none;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(14px, 1.8vw, 32px);
+  padding-right: clamp(14px, 1.8vw, 32px);
+}
+
+// =============================================================================
+// SCROLL REVEAL & STAGGERED ENTRANCE ANIMATIONS
+// =============================================================================
+.jh-reveal {
+  opacity: 0;
+  transform: translate3d(0, 44px, 0);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+
+  &.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.jh-reveal-scale {
+  opacity: 0;
+  transform: translate3d(0, 36px, 0) scale(0.965);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+
+  &.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jh-reveal,
+  .jh-reveal-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+// =============================================================================
+// EDITORIAL TYPOGRAPHY & BUTTONS
+// =============================================================================
+.jh-serif-heading {
+  font-family: var(--jh-font-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--jh-ink-950);
+}
 
 .jh-serif-accent {
   font-family: var(--jh-font-serif);
-  font-style: italic;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.02em;
 }
 
 .jh-mono {
   font-family: var(--jh-font-mono);
 }
 
-.jh-text-gradient {
-  background: linear-gradient(125deg, var(--jh-emerald-900) 0%, var(--jh-emerald-600) 52%, var(--jh-gold-600) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.jh-glass-panel {
-  background: var(--jh-surface-glass);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  box-shadow: var(--jh-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-.jh-luxury-card {
-  background: var(--jh-surface);
-  border: 1px solid var(--jh-border);
-  border-radius: var(--jh-radius-lg);
-  box-shadow: var(--jh-shadow-xs), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.25s ease;
-
-  &:hover {
-    border-color: var(--jh-border-strong);
-    box-shadow: var(--jh-shadow-md);
-  }
-}
-
-// Interactive 3D Tilt Host Styling
-.jh-tilt-card {
-  position: relative;
-  transform-style: preserve-3d;
-  will-change: transform;
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: var(--glare-opacity, 0);
-    background: radial-gradient(
-      420px circle at var(--glare-x, 50%) var(--glare-y, 50%),
-      rgba(207, 160, 67, 0.11),
-      rgba(13, 148, 136, 0.06) 40%,
-      transparent 75%
-    );
-    transition: opacity 0.35s ease;
-    z-index: 1;
-  }
-}
-
-// Subtle architectural grid pattern overlay
-.jh-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(15, 23, 42, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.032) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 45%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 45%, transparent 100%);
-}
-
-// Primary Emerald Luxury Button
 .jh-btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 22px;
-  height: 46px;
-  border-radius: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: linear-gradient(135deg, var(--jh-emerald-800) 0%, var(--jh-emerald-900) 100%);
+  padding: 0 20px;
+  height: 42px;
+  border-radius: 5px;
+  border: 1px solid var(--jh-olive-700);
+  background-color: var(--jh-olive-700);
   color: #ffffff;
-  font-weight: 600;
-  font-size: 0.94rem;
+  font-family: var(--jh-font-sans);
+  font-weight: 400;
+  font-size: 0.9375rem;
   letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: var(--jh-shadow-emerald);
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 
   &:hover:not(:disabled) {
-    transform: translateY(-2px);
-    background: linear-gradient(135deg, var(--jh-emerald-700) 0%, var(--jh-emerald-800) 100%);
+    background-color: var(--jh-olive-800);
+    border-color: var(--jh-olive-800);
     color: #ffffff;
-    box-shadow: 0 14px 32px -6px rgba(6, 95, 86, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -4px rgba(87, 110, 44, 0.32);
   }
 
   &:active:not(:disabled) {
@@ -239,98 +221,60 @@ body {
   }
 }
 
-// Secondary Pearl Glass Button
 .jh-btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 20px;
-  height: 46px;
-  border-radius: 13px;
+  padding: 0 18px;
+  height: 42px;
+  border-radius: 5px;
   border: 1px solid var(--jh-border);
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(10px);
+  background-color: var(--jh-bg-alabaster);
   color: var(--jh-ink-900);
-  font-weight: 600;
-  font-size: 0.94rem;
+  font-family: var(--jh-font-sans);
+  font-weight: 400;
+  font-size: 0.9375rem;
   letter-spacing: -0.01em;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: var(--jh-shadow-xs);
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 0.2s ease;
 
   &:hover:not(:disabled) {
-    transform: translateY(-2px);
-    border-color: var(--jh-border-strong);
-    background: #ffffff;
-    color: var(--jh-emerald-800);
-    box-shadow: var(--jh-shadow-sm);
+    background-color: var(--jh-bg-stone);
+    border-color: rgba(28, 29, 24, 0.22);
+    color: var(--jh-ink-950);
   }
 }
 
-// Eyebrow Section Pill
 .jh-eyebrow-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
-  border-radius: var(--jh-radius-pill);
-  background: linear-gradient(135deg, rgba(236, 253, 245, 0.9) 0%, rgba(254, 250, 240, 0.9) 100%);
-  border: 1px solid rgba(6, 95, 86, 0.16);
-  color: var(--jh-emerald-900);
+  padding: 5px 12px;
+  border-radius: 5px;
+  background-color: var(--jh-lime-200);
+  color: var(--jh-ink-950);
   font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: 0 2px 10px rgba(6, 95, 86, 0.06);
+  font-weight: 600;
 
   .eyebrow-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--jh-emerald-500), var(--jh-gold-500));
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    background: var(--jh-olive-800);
   }
 }
 
-// Keyframe Animations
-@keyframes jhFloatSlow {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, -8px, 0);
-  }
+.jh-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(28, 29, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 29, 24, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-@keyframes jhFloatDelayed {
-  0%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(0, 7px, 0);
-  }
-}
-
-@keyframes jhPulseGlow {
-  0%, 100% {
-    opacity: 0.65;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes jhRevealUp {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+.jh-tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
 }

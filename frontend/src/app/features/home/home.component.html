@@ -1,467 +1,491 @@
 <div class="home-wrapper">
 
   <!-- ========================================================================= -->
-  <!-- 1. HERO SECTION — SPLIT EDITORIAL + INTERACTIVE THREE.JS 3D STAGE         -->
+  <!-- 1. HERO EDITORIAL SECTION (IVO.AI WIDE PROPORTIONS)                       -->
   <!-- ========================================================================= -->
-  <section class="hero-3d-stage position-relative overflow-hidden">
-    <div class="hero-grid-bg jh-architectural-grid"></div>
-    <div class="hero-orb hero-orb-emerald"></div>
-    <div class="hero-orb hero-orb-gold"></div>
-
-    <div class="container position-relative z-2">
-      <!-- Live Legal Update Ticker Pill -->
-      <div class="pt-3 pt-lg-4 mb-3">
-        <div
-          class="announcement-glass-pill d-inline-flex align-items-center gap-2"
-          role="button"
-          tabindex="0"
-          (click)="scrollToElement('latest-documents-section')">
-          <span class="pill-badge">{{ breakingNews.badge }}</span>
-          <span class="pill-text text-truncate">{{ breakingNews.content }}</span>
-          <i class="bi bi-arrow-right-short fs-5 pill-arrow"></i>
-        </div>
+  <section class="ivo-hero-section pt-4 pb-5">
+    <div class="ivo-container">
+      <!-- Centered Lime-Sage Announcement Pill -->
+      <div class="text-center mb-4 mb-lg-5">
+        <a routerLink="/chat" class="ivo-announcement-pill d-inline-flex align-items-center gap-3 text-decoration-none">
+          <span>JurisHub AI RAG 2026 đã chính thức ra mắt!</span>
+          <span class="pill-cta-link">Trải nghiệm ngay</span>
+        </a>
       </div>
 
-      <div class="row align-items-center g-4 g-xl-5 pb-4 pb-lg-5">
-        <!-- LEFT COLUMN: Editorial Headline, Command Search & Actions -->
-        <div class="col-lg-6">
-          <div class="hero-copy-block">
-            <h1 class="hero-display-title mb-3">
-              Định chuẩn mới cho
-              <span class="d-block">
-                <span class="jh-serif-accent serif-highlight">Trí tuệ Pháp lý</span>
-                Việt Nam.
+      <!-- Editorial Hero Block (Left-aligned inside wide column like Ivo.ai) -->
+      <div class="ivo-hero-copy mb-5">
+        <h1 class="ivo-hero-heading mb-3">
+          AI pháp lý cho mọi<br class="d-none d-sm-inline" />
+          quyết định chuẩn xác
+        </h1>
+        <p class="ivo-hero-subtext mb-4">
+          JurisHub giúp bạn tra cứu luật Việt Nam theo RAG, đọc hiểu hợp đồng PDF và kết nối trực tiếp với Luật sư.
+        </p>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="jh-btn-primary" (click)="navigateTo('/chat')">
+            Trải nghiệm Trợ lý AI
+          </button>
+          <button type="button" class="jh-btn-secondary" (click)="scrollToElement('latest-documents-section')">
+            Tra cứu Kho Văn bản
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- 2. SIGNATURE 3-TAB ANIMATED SHOWCASE STAGE (FULL-WIDTH EDGE-TO-EDGE)    -->
+    <!-- ======================================================================= -->
+    <div class="ivo-stage-container">
+      <div
+        class="ivo-showcase-shell"
+        (mouseenter)="pauseShowcase(true)"
+        (mouseleave)="pauseShowcase(false)">
+
+        <!-- 3-Column Tab Selector with Animated Progress Bar -->
+        <div class="showcase-tabs-header">
+          @for (slide of showcaseSlides; track slide.id; let idx = $index) {
+            <button
+              type="button"
+              class="showcase-tab-btn"
+              [class.active]="activeSlideIndex === idx"
+              (click)="selectSlide(idx)">
+              <span class="tab-label-text">{{ slide.tabLabel }}</span>
+              <span class="tab-progress-track">
+                <span
+                  class="tab-progress-fill"
+                  [style.width.%]="activeSlideIndex === idx ? slideProgress : 0">
+                </span>
               </span>
-            </h1>
-
-            <p class="hero-lead-text mb-4">
-              Kết hợp công nghệ <strong>Generative AI (RAG)</strong> trích dẫn điều khoản chính xác, đọc hiểu hợp đồng PDF tức thì và kết nối trực tiếp với mạng lưới Luật sư chuyên ngành.
-            </p>
-
-            <!-- Command-Palette Style Glass Search Box -->
-            <div class="hero-command-search mb-3">
-              <div class="command-search-inner d-flex align-items-center">
-                <i class="bi bi-search search-icon"></i>
-                <input
-                  type="text"
-                  class="command-input"
-                  placeholder="Tra cứu số hiệu (VD: 18/2024), tiêu đề, cơ quan ban hành..."
-                  [(ngModel)]="heroSearchKeyword"
-                  (keydown.enter)="onHeroSearch()" />
-                <kbd class="d-none d-md-inline-block search-kbd">Enter ↵</kbd>
-                <button type="button" class="btn-command-submit" (click)="onHeroSearch()">
-                  Tra cứu
-                </button>
-              </div>
-            </div>
-
-            <!-- Trending Quick Search Chips -->
-            <div class="trending-chips-row d-flex flex-wrap align-items-center gap-2 mb-4">
-              <span class="trending-label"><i class="bi bi-lightning-charge-fill text-warning me-1"></i>Phổ biến:</span>
-              @for (tag of quickSearchTags; track tag) {
-                <button type="button" class="trending-chip" (click)="applyQuickTag(tag)">
-                  {{ tag }}
-                </button>
-              }
-            </div>
-
-            <!-- Primary & Secondary Hero CTAs -->
-            <div class="d-flex flex-wrap align-items-center gap-3 pt-1">
-              <button type="button" class="jh-btn-primary" (click)="navigateTo('/chat')">
-                <i class="bi bi-stars"></i>
-                <span>Hỏi Trợ lý Pháp lý AI</span>
-                <i class="bi bi-arrow-right ms-1"></i>
-              </button>
-
-              <button type="button" class="jh-btn-secondary" (click)="navigateTo('/chat-pdf')">
-                <i class="bi bi-file-earmark-pdf text-danger"></i>
-                <span>Phân tích Hợp đồng PDF</span>
-              </button>
-            </div>
-          </div>
+            </button>
+          }
         </div>
 
-        <!-- RIGHT COLUMN: Interactive Three.js 3D Sculpture + Floating Glass HUDs -->
-        <div class="col-lg-6">
-          <div class="hero-3d-showcase-frame position-relative">
-            <!-- Three.js WebGL Canvas -->
-            <div class="three-stage-box">
-              <app-legal-3d-scene variant="hero"></app-legal-3d-scene>
-            </div>
-
-            <!-- Floating 3D HUD Card 1: RAG Citation Precision -->
-            <div class="floating-hud-card hud-top-left d-none d-sm-flex align-items-center gap-3">
-              <div class="hud-icon emerald">
-                <i class="bi bi-patch-check-fill"></i>
-              </div>
-              <div>
-                <div class="hud-eyebrow">AI RAG CITATION</div>
-                <div class="hud-title">Trích dẫn chuẩn Điều khoản</div>
-                <div class="hud-meta">Độ tương đồng ngữ nghĩa 99.4%</div>
-              </div>
-            </div>
-
-            <!-- Floating 3D HUD Card 2: PDF Contract Speed -->
-            <div class="floating-hud-card hud-bottom-left d-none d-sm-flex align-items-center gap-3">
-              <div class="hud-icon gold">
-                <i class="bi bi-file-earmark-richtext-fill"></i>
-              </div>
-              <div>
-                <div class="hud-eyebrow">PDF ANALYZER</div>
-                <div class="hud-title">Tóm tắt Hợp đồng 1.8 giây</div>
-                <div class="hud-meta">Phát hiện rủi ro & điều khoản</div>
-              </div>
-            </div>
-
-            <!-- Floating 3D HUD Card 3: Live Lawyer Network -->
-            <div class="floating-hud-card hud-top-right d-none d-md-flex align-items-center gap-2">
-              <span class="live-pulse-dot"></span>
-              <span class="hud-compact-text">Luật sư tư vấn 1-1</span>
-            </div>
-
-            <!-- Interactive 3D Gesture Hint -->
-            <div class="three-gesture-pill">
-              <i class="bi bi-box"></i>
-              <span>Kéo hoặc di chuột để xoay 3D</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ===================================================================== -->
-      <!-- 2. FLOATING ARCHITECTURAL METRICS DOCK                                -->
-      <!-- ===================================================================== -->
-      <div class="metrics-dock-grid pb-5">
-        <div class="row g-3">
-          @for (stat of stats; track stat.label) {
-            <div class="col-6 col-lg-3">
-              <div class="metric-glass-card h-100 p-3 p-md-4" jhTilt3d [tiltMaxAngle]="5" [tiltLift]="3">
-                <div class="d-flex align-items-center justify-content-between mb-2">
-                  <span class="metric-value">{{ stat.value }}</span>
-                  <div class="metric-icon-box">
-                    <i class="bi" [ngClass]="stat.icon"></i>
-                  </div>
-                </div>
-                <div class="metric-label">{{ stat.label }}</div>
-                <div class="metric-sub d-none d-sm-block">{{ stat.sub }}</div>
-              </div>
+        <!-- Framed Painted Scenic Backdrop + Crossfading Product Windows -->
+        <div class="showcase-stage-canvas position-relative overflow-hidden">
+          @for (slide of showcaseSlides; track slide.id; let idx = $index) {
+            <div
+              class="stage-backdrop-layer"
+              [class.is-visible]="activeSlideIndex === idx"
+              [style.backgroundImage]="'url(' + slide.backdropUrl + ')'">
             </div>
           }
+
+          <div class="stage-window-container position-relative z-2">
+            <!-- SLIDE 0: AI LEGAL RAG ASSISTANT WINDOW -->
+            @if (activeSlideIndex === 0) {
+              <div class="ivo-app-window window-split-ai" (click)="navigateTo('/chat')">
+                <div class="window-chrome d-flex align-items-center justify-content-between px-3 py-2">
+                  <div class="chrome-dots d-flex align-items-center gap-1">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                  </div>
+                  <div class="chrome-title">
+                    <i class="bi bi-file-earmark-text text-primary me-1"></i>
+                    Hợp đồng Lao động & Tư vấn AI RAG — Đã lưu
+                  </div>
+                  <span class="chrome-badge">JurisHub AI</span>
+                </div>
+
+                <div class="window-body-grid">
+                  <div class="doc-paper-pane p-3 p-md-4 d-none d-md-block">
+                    <div class="paper-sheet p-3 p-lg-4">
+                      <div class="paper-heading text-center mb-3">
+                        CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br />
+                        <small class="text-muted">Trích yếu Điều khoản & Quy định hiện hành</small>
+                      </div>
+                      <h6 class="paper-clause-title">1. THỜI HẠN BÁO TRƯỚC KHI ĐƠN PHƯƠNG CHẤM DỨT</h6>
+                      <p class="paper-clause-body">
+                        Người lao động làm việc theo hợp đồng lao động không xác định thời hạn có quyền đơn phương chấm dứt hợp đồng lao động nhưng phải báo trước cho người sử dụng lao động biết trước ít nhất <mark class="clause-highlight">45 ngày</mark> theo quy định tại Điều 35 Bộ luật Lao động 2019.
+                      </p>
+                      <h6 class="paper-clause-title mt-3">2. QUYỀN LỢI & TRỢ CẤP THÔI VIỆC</h6>
+                      <p class="paper-clause-body mb-0">
+                        Trong thời hạn 14 ngày làm việc kể từ ngày chấm dứt hợp đồng, hai bên có trách nhiệm thanh toán đầy đủ các khoản tiền lương, bảo hiểm xã hội và trợ cấp thôi việc...
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="ai-side-pane p-3 p-lg-4 d-flex flex-column justify-content-between">
+                    <div>
+                      <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom-stone">
+                        <span class="pane-brand">JurisHub Assistant</span>
+                        <span class="pane-status"><i class="bi bi-shield-check me-1"></i>RAG 2026</span>
+                      </div>
+
+                      <div class="ai-response-snippet mb-3">
+                        <div class="snippet-title mb-1">Căn cứ pháp lý đối chiếu</div>
+                        <p class="snippet-text mb-2">
+                          Ưu tiên rà soát: <strong>Điều 35</strong> (thời hạn báo trước 45 ngày), <strong>Điều 46</strong> (trợ cấp thôi việc 1/2 tháng lương mỗi năm làm việc) và <strong>Điều 48</strong> Bộ luật Lao động 2019.
+                        </p>
+                        <div class="d-flex flex-wrap gap-1">
+                          <span class="law-cite-chip">BLLĐ 2019 • Điều 35</span>
+                          <span class="law-cite-chip">NĐ 145/2020/NĐ-CP</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="ai-prompt-box-mini p-2 px-3 d-flex align-items-center justify-content-between gap-2">
+                      <span class="prompt-placeholder">Soạn thảo điều khoản bổ sung bảo vệ quyền lợi...</span>
+                      <span class="prompt-send-btn"><i class="bi bi-send-fill"></i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+
+            <!-- SLIDE 1: PDF CONTRACT INTELLIGENCE WINDOW -->
+            @if (activeSlideIndex === 1) {
+              <div class="ivo-app-window window-pdf-intel" (click)="navigateTo('/chat-pdf')">
+                <div class="window-3pane-layout">
+                  <div class="app-mini-sidebar p-3 d-none d-md-flex flex-column gap-2">
+                    <div class="sidebar-logo mb-2">JurisHub</div>
+                    <div class="sidebar-nav-item"><i class="bi bi-stars"></i> Trợ lý AI</div>
+                    <div class="sidebar-nav-item active"><i class="bi bi-file-earmark-pdf"></i> Phân tích PDF</div>
+                    <div class="sidebar-nav-item"><i class="bi bi-layout-text-window"></i> Tóm tắt điều khoản</div>
+                    <div class="sidebar-nav-item"><i class="bi bi-exclamation-diamond"></i> Điểm lưu ý</div>
+                  </div>
+
+                  <div class="app-center-doc p-3 p-md-4">
+                    <div class="doc-title-bar mb-2">Hợp đồng Dịch vụ Phần mềm Số 2026-012</div>
+                    <div class="doc-subtabs d-flex gap-3 mb-3">
+                      <span class="active">Văn bản gốc</span>
+                      <span>Tóm tắt AI</span>
+                      <span>Đối chiếu Luật</span>
+                    </div>
+                    <div class="doc-canvas-box p-3">
+                      <div class="fw-bold small mb-2">Hợp đồng Cung cấp Giải pháp Công nghệ — DataCorp</div>
+                      <div class="text-muted mb-2" style="font-size: 0.74rem;">
+                        Số hiệu: STC-2026-012 • Luật điều chỉnh: Pháp luật Việt Nam
+                      </div>
+                      <p class="mb-2" style="font-size: 0.78rem; line-height: 1.55;">
+                        <strong>Điều 1. Phạm vi dịch vụ:</strong> Bên Cung cấp cam kết triển khai hệ thống phân tích dữ liệu và duy trì SLA 99.9% theo Phụ lục A...
+                      </p>
+                      <p class="mb-0" style="font-size: 0.78rem; line-height: 1.55;">
+                        <strong>Điều 8. Phạt vi phạm & Bồi thường:</strong> Mức phạt vi phạm nghĩa vụ không vượt quá 8% giá trị phần nghĩa vụ bị vi phạm theo Luật Thương mại.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="app-right-meta p-3 d-none d-sm-flex flex-column gap-2">
+                    <div class="meta-box p-2">
+                      <div class="meta-k">Tài liệu</div>
+                      <div class="meta-v">Hop_dong_dich_vu.pdf</div>
+                    </div>
+                    <div class="meta-box p-2">
+                      <div class="meta-k">Hiệu lực</div>
+                      <div class="meta-v text-success">Đang áp dụng (2026)</div>
+                    </div>
+                    <div class="meta-box p-2">
+                      <div class="meta-k">Mức phạt tối đa</div>
+                      <div class="meta-v">8% giá trị vi phạm</div>
+                    </div>
+                    <div class="meta-box p-2">
+                      <div class="meta-k">Trang tham chiếu</div>
+                      <div class="meta-v">Trang 1, 4, 8</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+
+            <!-- SLIDE 2: LEGAL REPOSITORY & LAWYERS TABLE -->
+            @if (activeSlideIndex === 2) {
+              <div class="ivo-app-window window-repo-table" (click)="scrollToElement('latest-documents-section')">
+                <div class="window-2pane-layout">
+                  <div class="app-mini-sidebar p-3 d-none d-md-flex flex-column gap-2">
+                    <div class="sidebar-logo mb-2">JurisHub</div>
+                    <div class="sidebar-nav-item"><i class="bi bi-stars"></i> Trợ lý AI</div>
+                    <div class="sidebar-nav-item active"><i class="bi bi-folder2-open"></i> Kho Văn bản</div>
+                    <div class="sidebar-nav-item"><i class="bi bi-chat-square-quote"></i> Diễn đàn</div>
+                    <div class="sidebar-nav-item"><i class="bi bi-people"></i> Luật sư 1-1</div>
+                  </div>
+
+                  <div class="repo-table-pane p-3 p-md-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                      <div class="fw-bold" style="font-size: 0.95rem;">Kho Văn bản Pháp luật & Hồ sơ ›</div>
+                      <div class="d-flex gap-2">
+                        <span class="mini-tool-btn">Lọc theo loại</span>
+                        <span class="mini-tool-btn active">Tải mới</span>
+                      </div>
+                    </div>
+
+                    <div class="repo-table-grid">
+                      <div class="repo-row header">
+                        <span>Tên văn bản</span>
+                        <span>Cơ quan ban hành</span>
+                        <span>Số hiệu</span>
+                        <span>Trạng thái</span>
+                      </div>
+                      @for (doc of allDocuments.slice(0, 4); track doc.id) {
+                        <div class="repo-row">
+                          <span class="text-truncate fw-medium">{{ doc.title }}</span>
+                          <span class="text-truncate text-muted">{{ doc.agency }}</span>
+                          <span class="jh-mono">{{ doc.code }}</span>
+                          <span><span class="status-pill-green">{{ doc.status }}</span></span>
+                        </div>
+                      } @empty {
+                        <div class="repo-row">
+                          <span class="fw-medium">Nghị quyết quy định mức thu phí, lệ phí</span>
+                          <span class="text-muted">Tỉnh An Giang</span>
+                          <span class="jh-mono">18/2024/NQ</span>
+                          <span><span class="status-pill-green">Còn hiệu lực</span></span>
+                        </div>
+                        <div class="repo-row">
+                          <span class="fw-medium">Quyết định phê duyệt kế hoạch tài chính</span>
+                          <span class="text-muted">Tỉnh Đồng Tháp</span>
+                          <span class="jh-mono">42/2024/QĐ</span>
+                          <span><span class="status-pill-green">Còn hiệu lực</span></span>
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+
+            <button type="button" class="stage-cta-pill" (click)="handleSlideAction(activeSlide)">
+              <span>{{ activeSlide.ctaLabel }}</span>
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================================= -->
-  <!-- 3. 3D BENTO GRID — HỆ SINH THÁI PHÁP LÝ THÔNG MINH                        -->
+  <!-- 3. TRUSTED DOMAINS WORDMARK GRID (STAGGERED SCROLL REVEAL)                -->
   <!-- ========================================================================= -->
-  <section class="bento-ecosystem-section py-5">
-    <div class="container">
-      <div class="section-intro text-center mx-auto mb-5">
-        <div class="jh-eyebrow-pill mb-3">
-          <span class="eyebrow-dot"></span>
-          <span>Hệ sinh thái Pháp lý Hợp nhất</span>
+  <section class="ivo-trusted-section py-5">
+    <div class="ivo-container">
+      <p class="trusted-caption text-center mb-4" jhScrollReveal>
+        Bao phủ toàn diện các lĩnh vực pháp lý trọng tâm & cơ quan ban hành tại Việt Nam
+      </p>
+
+      <div class="domains-editorial-grid mx-auto">
+        @for (cat of categories; track cat.id; let i = $index) {
+          <button
+            type="button"
+            class="domain-wordmark-item"
+            jhScrollReveal
+            [revealDelay]="i * 55"
+            (click)="filterByCategory(cat)">
+            <i class="bi" [ngClass]="cat.icon"></i>
+            <span>{{ cat.name }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 4. INTERACTIVE FEATURE SPOTLIGHT ("PHÂN TÍCH & TƯ VẤN" — SCREENSHOT 5)    -->
+  <!-- ========================================================================= -->
+  <section class="ivo-feature-spotlight py-5">
+    <div class="ivo-container">
+      <div class="row align-items-end g-3 mb-4 pb-2" jhScrollReveal>
+        <div class="col-md-6">
+          <h2 class="spotlight-serif-title mb-0">Phân tích & Tư vấn</h2>
         </div>
-        <h2 class="display-section-heading mb-3">
-          Mọi công cụ pháp lý bạn cần, <span class="jh-serif-accent">kiến tạo trên một nền tảng</span>.
-        </h2>
-        <p class="section-lead text-muted mb-0">
-          Từ tra cứu quy định pháp luật hàng ngày, bóc tách rủi ro hợp đồng PDF cho đến thảo luận chuyên sâu cùng đội ngũ luật sư hành nghề.
+        <div class="col-md-6 text-md-end">
+          <p class="spotlight-lead ms-md-auto mb-0">
+            Biết rõ điều khoản nào hợp lệ, rủi ro ở đâu và nhận trích dẫn văn bản gốc chính xác ngay trong trình duyệt.
+          </p>
+        </div>
+      </div>
+
+      <div class="row align-items-center g-4 g-lg-5 pt-2">
+        <!-- Left Animated Preview Card with Cursor Cue (Matching Screenshot 5) -->
+        <div class="col-lg-6" jhScrollReveal revealMode="scale" [revealDelay]="80">
+          <div
+            class="ivo-spotlight-art-card d-flex flex-column align-items-center justify-content-center p-4 p-md-5 position-relative"
+            [style.backgroundColor]="activeFeature.cardBg">
+            <div class="spotlight-btn-stage position-relative">
+              <button type="button" class="spotlight-action-btn" (click)="navigateTo(activeFeature.route)">
+                <i class="bi" [ngClass]="activeFeature.buttonIcon"></i>
+                <span>{{ activeFeature.buttonLabel }}</span>
+              </button>
+              <svg class="animated-cursor-pointer" width="32" height="32" viewBox="0 0 24 24" fill="#1c1d18" stroke="#ffffff" stroke-width="1.5">
+                <path d="M5 3l14 9-6.5 1.5L9 20 5 3z" />
+              </svg>
+            </div>
+
+            <p class="spotlight-art-caption mt-4 mb-0 text-center">
+              {{ activeFeature.previewCaption }}
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3-Step List -->
+        <div class="col-lg-6">
+          <div class="feature-steps-list d-flex flex-column gap-3">
+            @for (step of featureSteps; track step.id; let i = $index) {
+              <button
+                type="button"
+                class="feature-step-row p-3 p-md-4 text-start"
+                jhScrollReveal
+                [revealDelay]="i * 110"
+                [class.active]="activeFeatureIndex === i"
+                (mouseenter)="selectFeatureStep(i)"
+                (click)="selectFeatureStep(i)">
+                <div class="d-flex align-items-start gap-3">
+                  <span class="step-icon"><i class="bi" [ngClass]="step.icon"></i></span>
+                  <span class="step-copy">{{ step.text }}</span>
+                </div>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 5. EDITORIAL QUOTE + 3D SCULPTURE SHOWCASE (SCREENSHOT 6)                -->
+  <!-- ========================================================================= -->
+  <section class="ivo-quote-section py-5">
+    <div class="ivo-container">
+      <div class="quote-grid-frame p-4 p-lg-5" jhScrollReveal revealMode="scale">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6 d-flex flex-column justify-content-between">
+            <div>
+              <div class="quote-kicker mb-3">JurisHub Legal Intelligence</div>
+              <blockquote class="ivo-serif-quote mb-4">
+                “JurisHub là nền tảng đầu tiên giúp tôi tra cứu điều khoản văn bản và bóc tách rủi ro hợp đồng với căn cứ rõ ràng như vậy.”
+              </blockquote>
+              <div class="quote-author mb-4">
+                <div class="author-name">Hệ thống AI RAG & Kết nối Luật sư</div>
+                <div class="author-role">Hỗ trợ tra cứu 24/7 • Kiểm chứng văn bản gốc</div>
+              </div>
+            </div>
+
+            <div>
+              <a routerLink="/forum" class="jh-btn-primary">Khám phá Diễn đàn Pháp luật</a>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="quote-3d-frame">
+              <app-legal-3d-scene variant="auth"></app-legal-3d-scene>
+              <div class="frame-caption-tag">Kéo để xoay mô hình Cán cân Công lý 3D</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 6. OVERLAPPING ARTWORK BANNER (MATCHING IVO.AI SCREENSHOT 8 TOP)          -->
+  <!-- ========================================================================= -->
+  <section class="ivo-overlap-spotlight py-4">
+    <div class="ivo-container">
+      <div class="overlap-banner-wrap position-relative" jhScrollReveal revealMode="scale">
+        <div class="overlap-artwork-backdrop d-flex align-items-end p-4 p-lg-5">
+          <div class="backdrop-overlay-caption">
+            <div class="caption-name">Trợ lý Pháp lý AI & Cộng đồng</div>
+            <div class="caption-role">Tra cứu Luật Việt Nam • Phân tích PDF • Tư vấn Luật sư 1-1</div>
+          </div>
+        </div>
+
+        <div class="overlap-ivory-card p-4 p-lg-5">
+          <div class="row align-items-center g-3">
+            <div class="col-md-8">
+              <div class="overlap-brand-mark mb-2">
+                <i class="bi bi-triangle-fill me-2"></i>JURISHUB RAG + LAWYERS
+              </div>
+              <p class="overlap-desc mb-0">
+                Rà soát điều khoản, đối chiếu văn bản quy phạm pháp luật và trao đổi trực tiếp cùng Luật sư chuyên ngành trên cùng một không gian.
+              </p>
+            </div>
+            <div class="col-md-4 text-md-end">
+              <a routerLink="/message" class="overlap-link-cta">Kết nối Luật sư →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 7. "AN TOÀN & CHUẨN MỰC" 4-CARD GRID (MATCHING SCREENSHOT 8 BOTTOM)       -->
+  <!-- ========================================================================= -->
+  <section class="ivo-security-section py-5">
+    <div class="ivo-container">
+      <div class="text-center mb-5" jhScrollReveal>
+        <h2 class="spotlight-serif-title mb-2">An toàn & Chuẩn mực Pháp lý</h2>
+        <p class="text-muted-stone mb-0">
+          Chúng tôi áp dụng các tiêu chuẩn bảo mật và đối chiếu dữ liệu nghiêm ngặt để bảo vệ thông tin pháp lý của bạn.
         </p>
       </div>
 
-      <div class="row g-4">
-        <!-- BENTO 1 (7 Cols): Trợ lý Pháp lý AI (RAG Q&A) -->
-        <div class="col-lg-7">
+      <div class="security-4col-grid">
+        @for (card of trustStandards; track card.title; let i = $index) {
           <div
-            class="bento-card bento-ai-rag h-100 p-4 p-xl-5 d-flex flex-column justify-content-between"
-            jhTilt3d
-            [tiltMaxAngle]="5"
-            (click)="navigateTo('/chat')"
-            role="button"
-            tabindex="0">
+            class="security-card p-4 d-flex flex-column justify-content-between"
+            jhScrollReveal
+            [revealDelay]="i * 90">
             <div>
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="bento-kicker emerald">GENERATIVE AI • CHROMA VECTOR DB</span>
-                <span class="bento-arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
-              </div>
-              <h3 class="bento-title mb-2">Trợ lý Pháp lý AI Đa lượt (RAG)</h3>
-              <p class="bento-desc mb-4">
-                Hỏi đáp pháp luật tự nhiên và nhận câu trả lời kèm căn cứ điều khoản chính xác từ hệ thống văn bản pháp luật Việt Nam, giảm thiểu tối đa hiện tượng suy diễn sai lệch.
-              </p>
+              <h3 class="sec-card-title mb-2">{{ card.title }}</h3>
+              <p class="sec-card-desc mb-0">{{ card.description }}</p>
             </div>
 
-            <!-- 3D Layered Mini UI Mockup -->
-            <div class="bento-mockup-ai p-3 p-sm-4">
-              <div class="mock-query-pill mb-3">
-                <i class="bi bi-person-circle me-2 text-secondary"></i>
-                <span>“Thời hạn thông báo chấm dứt hợp đồng lao động không xác định thời hạn?”</span>
-              </div>
-              <div class="mock-ai-reply p-3">
-                <div class="d-flex align-items-center gap-2 mb-2">
-                  <span class="ai-badge-mini"><i class="bi bi-stars me-1"></i>JurisHub AI</span>
-                  <span class="verified-law-tag">Đã đối chiếu căn cứ pháp lý</span>
-                </div>
-                <p class="small mb-2 text-dark">
-                  Người lao động cần báo trước ít nhất <strong>45 ngày</strong> đối với hợp đồng lao động không xác định thời hạn...
-                </p>
-                <div class="d-flex flex-wrap gap-2">
-                  <span class="citation-pill"><i class="bi bi-journal-bookmark-fill me-1"></i>Bộ luật Lao động 2019 • Điều 35</span>
-                  <span class="citation-pill"><i class="bi bi-shield-check me-1"></i>Nghị định 145/2020/NĐ-CP</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BENTO 2 (5 Cols): Phân tích & Tóm tắt Hợp đồng PDF -->
-        <div class="col-lg-5">
-          <div
-            class="bento-card bento-pdf-intel h-100 p-4 p-xl-5 d-flex flex-column justify-content-between"
-            jhTilt3d
-            [tiltMaxAngle]="5"
-            (click)="navigateTo('/chat-pdf')"
-            role="button"
-            tabindex="0">
-            <div>
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="bento-kicker gold">DOCUMENT INTELLIGENCE</span>
-                <span class="bento-arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
-              </div>
-              <h3 class="bento-title mb-2">Đọc hiểu & Rà soát PDF</h3>
-              <p class="bento-desc mb-4">
-                Tải lên hợp đồng hoặc văn bản PDF dài hàng chục trang để tóm tắt cấu trúc và truy vấn trực tiếp từng trang tài liệu.
-              </p>
-            </div>
-
-            <!-- 3D Layered PDF Scanner Visual -->
-            <div class="bento-mockup-pdf p-3">
-              <div class="pdf-sheet-3d p-3 position-relative overflow-hidden">
-                <div class="pdf-scan-beam"></div>
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                  <div class="d-flex align-items-center gap-2">
-                    <span class="pdf-red-chip">PDF</span>
-                    <span class="fw-bold small text-dark">Hop_dong_thuong_mai_2026.pdf</span>
-                  </div>
-                  <span class="jh-mono small text-muted">28 trang</span>
-                </div>
-                <div class="clause-extract-list d-flex flex-column gap-2">
-                  <div class="clause-row">
-                    <i class="bi bi-check-circle-fill text-success"></i>
-                    <span>Tóm tắt tự động 6 điều khoản trọng yếu</span>
-                  </div>
-                  <div class="clause-row warning">
-                    <i class="bi bi-exclamation-diamond-fill"></i>
-                    <span>Lưu ý: Điều 8.2 — Mức phạt vi phạm hợp đồng</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BENTO 3 (6 Cols): Diễn đàn Pháp lý & Kiểm duyệt AI -->
-        <div class="col-lg-6">
-          <div
-            class="bento-card bento-forum h-100 p-4 p-xl-5 d-flex flex-column justify-content-between"
-            jhTilt3d
-            [tiltMaxAngle]="5"
-            (click)="navigateTo('/forum')"
-            role="button"
-            tabindex="0">
-            <div class="mb-4">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="bento-kicker slate">COMMUNITY & AI MODERATION</span>
-                <span class="bento-arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
-              </div>
-              <h3 class="bento-title mb-2">Diễn đàn Pháp lý Cộng đồng</h3>
-              <p class="bento-desc mb-0">
-                Thảo luận đa chiều theo từng chuyên mục luật, bình chọn câu trả lời hữu ích và bảo vệ tiêu chuẩn cộng đồng tự động qua hàng đợi AI Moderation.
-              </p>
-            </div>
-
-            <div class="bento-mockup-forum p-3 d-flex align-items-center justify-content-between gap-3">
-              <div class="d-flex align-items-center gap-3">
-                <div class="forum-shield-icon">
-                  <i class="bi bi-chat-quote-fill"></i>
-                </div>
-                <div>
-                  <div class="fw-bold small text-dark">Thủ tục sang tên sổ đỏ & thuế thu nhập cá nhân</div>
-                  <div class="text-muted" style="font-size: 0.78rem;">14 phản hồi • Đã xác thực bởi Luật sư</div>
-                </div>
-              </div>
-              <span class="ai-safe-pill flex-shrink-0"><i class="bi bi-shield-fill-check me-1"></i>AI Verified</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- BENTO 4 (6 Cols): Kết nối Luật sư Real-time 1-1 -->
-        <div class="col-lg-6">
-          <div
-            class="bento-card bento-lawyers h-100 p-4 p-xl-5 d-flex flex-column justify-content-between"
-            jhTilt3d
-            [tiltMaxAngle]="5"
-            (click)="navigateTo('/message')"
-            role="button"
-            tabindex="0">
-            <div class="mb-4">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <span class="bento-kicker emerald">REAL-TIME WEBSOCKET CONSULTATION</span>
-                <span class="bento-arrow-circle"><i class="bi bi-arrow-up-right"></i></span>
-              </div>
-              <h3 class="bento-title mb-2">Kết nối Luật sư Trực tuyến 1-1</h3>
-              <p class="bento-desc mb-0">
-                Khi tình huống đòi hỏi chiến lược pháp lý chuyên biệt, nhắn tin trao đổi trực tiếp theo thời gian thực với luật sư đúng lĩnh vực chuyên môn.
-              </p>
-            </div>
-
-            <div class="bento-mockup-lawyer p-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
-              <div class="d-flex align-items-center gap-3">
-                <div class="lawyer-avatar-stack d-flex">
-                  <span class="av-item av-1">LS</span>
-                  <span class="av-item av-2">TH</span>
-                  <span class="av-item av-3">ĐM</span>
-                </div>
-                <div>
-                  <div class="fw-bold small text-dark">Đội ngũ Luật sư Chuyên ngành</div>
-                  <div class="text-muted" style="font-size: 0.78rem;">Doanh nghiệp • Đất đai • Dân sự • Hình sự</div>
-                </div>
-              </div>
-              <span class="realtime-pill"><span class="dot"></span>Trực tuyến</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- 4. QUY TRÌNH 3 BƯỚC THÔNG MINH                                            -->
-  <!-- ========================================================================= -->
-  <section class="workflow-section py-5">
-    <div class="container">
-      <div class="workflow-glass-container p-4 p-lg-5">
-        <div class="row g-4 align-items-start">
-          @for (item of workflowSteps; track item.step) {
-            <div class="col-md-4">
-              <div class="workflow-step-item">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                  <span class="step-num jh-mono">{{ item.step }}</span>
-                  <div class="step-icon-circle">
-                    <i class="bi" [ngClass]="item.icon"></i>
-                  </div>
-                  <div class="step-connector d-none d-md-block flex-grow-1"></div>
-                </div>
-                <h4 class="step-title mb-2">{{ item.title }}</h4>
-                <p class="step-desc mb-0">{{ item.desc }}</p>
-              </div>
-            </div>
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- 5. LĨNH VỰC PHÁP LUẬT & KHO VĂN BẢN CHÍNH THỐNG                           -->
-  <!-- ========================================================================= -->
-  <main class="main-content py-5">
-    <div class="container">
-
-      <!-- Section: Lĩnh vực pháp luật (Full-width 8-card 3D Grid) -->
-      <section class="mb-5 pb-2">
-        <div class="d-flex flex-column flex-sm-row align-items-sm-end justify-content-between gap-3 mb-4">
-          <div>
-            <div class="jh-eyebrow-pill mb-2">
-              <span class="eyebrow-dot"></span>
-              <span>Danh mục chuyên ngành</span>
-            </div>
-            <h2 class="section-title mb-0">Khám phá theo Lĩnh vực Pháp luật</h2>
-          </div>
-          <button
-            type="button"
-            class="btn-reset-pill"
-            (click)="resetFilters(); scrollToElement('latest-documents-section')">
-            <span>Xem toàn bộ văn bản</span>
-            <i class="bi bi-arrow-down-short fs-5"></i>
-          </button>
-        </div>
-
-        <div class="row g-3">
-          @for (cat of categories; track cat.id) {
-            <div class="col-sm-6 col-lg-3">
-              <div
-                class="category-card-3d p-3 p-xl-4 h-100 d-flex flex-column justify-content-between"
-                jhTilt3d
-                [tiltMaxAngle]="6"
-                (click)="filterByCategory(cat)"
-                role="button"
-                tabindex="0">
-                <div>
-                  <div class="d-flex align-items-center justify-content-between mb-3">
-                    <div class="cat-icon-orb">
-                      <i class="bi" [ngClass]="cat.icon"></i>
-                    </div>
-                    <span
-                      class="category-tag-badge"
-                      [style.backgroundColor]="cat.tagBg"
-                      [style.color]="cat.tagColor">
-                      {{ cat.tag }}
-                    </span>
-                  </div>
-                  <h3 class="category-name mb-3">{{ cat.name }}</h3>
-                </div>
-
-                <div>
-                  <div class="d-flex align-items-center justify-content-between small mb-2">
-                    <span class="count-text">{{ cat.count }} văn bản</span>
-                    <span class="trend-text">↗ {{ cat.percent | number: '1.0-1' }}%</span>
-                  </div>
-                  <div class="progress category-progress">
-                    <div
-                      class="progress-bar"
-                      role="progressbar"
-                      [style.width.%]="cat.percent * 3.5">
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          }
-        </div>
-      </section>
-
-      <!-- Section: Kho Văn bản Pháp luật + Smart Sidebar -->
-      <div class="row g-4" id="latest-documents-section">
-        <!-- LEFT COLUMN: Document Explorer -->
-        <div class="col-lg-8">
-          <section class="doc-explorer-panel p-4 p-md-4">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
-              <div class="d-flex align-items-center gap-2">
-                <div class="section-icon-badge">
-                  <i class="bi bi-journal-text"></i>
-                </div>
-                <div>
-                  <h2 class="section-title mb-0">Kho Văn bản Pháp luật Chính thống</h2>
-                  <span class="text-muted small">Hiển thị {{ filteredDocuments.length }} văn bản phù hợp</span>
-                </div>
-              </div>
-
-              @if (hasActiveFilter) {
-                <button type="button" class="btn-clear-filter" (click)="resetFilters()">
-                  <i class="bi bi-x-circle me-1"></i>Xóa bộ lọc
-                </button>
+            <div class="sec-card-icon mt-4 pt-3">
+              @switch (card.iconType) {
+                @case ('ssl') {
+                  <i class="bi bi-globe2"></i>
+                }
+                @case ('pdf') {
+                  <i class="bi bi-file-earmark-lock2"></i>
+                }
+                @case ('law') {
+                  <i class="bi bi-lock"></i>
+                }
+                @case ('privacy') {
+                  <i class="bi bi-shield-check"></i>
+                }
               }
             </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
 
-            <!-- Search & Type Filter Bar -->
+  <!-- ========================================================================= -->
+  <!-- 8. KHO VĂN BẢN PHÁP LUẬT CHÍNH THỐNG                                      -->
+  <!-- ========================================================================= -->
+  <section class="ivo-repository-section py-5" id="latest-documents-section">
+    <div class="ivo-container">
+      <div class="row align-items-end g-3 mb-4" jhScrollReveal>
+        <div class="col-md-7">
+          <h2 class="spotlight-serif-title mb-2">Kho Văn bản Pháp luật</h2>
+          <p class="text-muted-stone mb-0">
+            Tra cứu trực tiếp {{ allDocuments.length }} văn bản quy phạm pháp luật đã được số hóa và phân loại theo cơ quan ban hành.
+          </p>
+        </div>
+        <div class="col-md-5 d-flex justify-content-md-end gap-4">
+          @for (stat of stats.slice(0, 3); track stat.label) {
+            <div class="repo-mini-stat">
+              <div class="stat-val">{{ stat.value }}</div>
+              <div class="stat-lbl">{{ stat.label }}</div>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="ivo-panel-card p-3 p-md-4" jhScrollReveal>
             <div class="filter-controls-row d-flex flex-column flex-md-row gap-3 mb-4">
               <div class="doc-search-field flex-grow-1 position-relative">
                 <i class="bi bi-search field-search-icon"></i>
                 <input
                   type="text"
-                  class="form-control luxury-search-input"
-                  placeholder="Tìm theo tiêu đề, số hiệu, người ký hoặc cơ quan ban hành..."
+                  class="form-control ivo-search-input"
+                  placeholder="Tìm kiếm văn bản theo tiêu đề, số hiệu, cơ quan ban hành..."
                   [(ngModel)]="docSearchKeyword"
                   (ngModelChange)="currentPage = 1" />
                 @if (docSearchKeyword) {
@@ -484,67 +508,57 @@
               </div>
             </div>
 
-            <!-- Documents List -->
+            <div class="d-flex align-items-center justify-content-between mb-3 small text-muted-stone">
+              <span>Hiển thị <strong>{{ filteredDocuments.length }}</strong> văn bản phù hợp</span>
+              @if (hasActiveFilter) {
+                <button type="button" class="btn-clear-filter" (click)="resetFilters()">
+                  Xóa bộ lọc
+                </button>
+              }
+            </div>
+
             <div class="documents-list d-flex flex-column gap-3">
-              @for (doc of paginatedDocuments; track doc.id) {
-                <article class="document-card-luxury p-4">
-                  <!-- Top Row: Badges & Quick Actions -->
-                  <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
+              @for (doc of paginatedDocuments; track doc.id; let i = $index) {
+                <article class="ivo-document-row p-3 p-md-4">
+                  <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-2">
                     <div class="d-flex align-items-center flex-wrap gap-2">
                       <tellerapp-badge [color]="doc.typeBadgeColor">{{ doc.type }}</tellerapp-badge>
                       <span class="doc-code-chip jh-mono">{{ doc.code }}</span>
-                      <span class="doc-status-chip">
-                        <span class="dot"></span>{{ doc.status }}
-                      </span>
+                      <span class="doc-status-chip">{{ doc.status }}</span>
                     </div>
 
-                    <div class="doc-card-actions d-flex align-items-center gap-2">
-                      <button type="button" class="btn-doc-tool primary" (click)="handleViewDetail(doc)">
-                        <i class="bi bi-eye"></i>
-                        <span>Chi tiết</span>
+                    <div class="d-flex align-items-center gap-2">
+                      <button type="button" class="btn-doc-action primary" (click)="handleViewDetail(doc)">
+                        <i class="bi bi-eye me-1"></i>Chi tiết
                       </button>
-                      <button type="button" class="btn-doc-tool" (click)="handleDownload(doc)" title="Tải về văn bản">
+                      <button type="button" class="btn-doc-action" (click)="handleDownload(doc)" title="Tải về">
                         <i class="bi bi-download"></i>
-                        <span class="d-none d-xl-inline">Tải về</span>
                       </button>
                       @if (doc.link) {
-                        <button type="button" class="btn-doc-tool" (click)="handleSource(doc)" title="Mở nguồn gốc">
+                        <button type="button" class="btn-doc-action" (click)="handleSource(doc)" title="Mở nguồn gốc">
                           <i class="bi bi-box-arrow-up-right"></i>
                         </button>
                       }
                     </div>
                   </div>
 
-                  <!-- Document Title -->
-                  <h4 class="document-title mb-3" (click)="handleViewDetail(doc)">
+                  <h4 class="document-title mb-2" (click)="handleViewDetail(doc)">
                     {{ doc.title }}
                   </h4>
 
-                  <!-- Excerpt -->
                   <p class="document-excerpt mb-3">
                     {{ doc.excerpt }}
                   </p>
 
-                  <!-- Meta Footer -->
                   <div class="document-meta d-flex flex-wrap align-items-center gap-3 pt-2">
-                    <span class="meta-item">
-                      <i class="bi bi-bank"></i> {{ doc.agency }}
-                    </span>
-                    <span class="meta-item">
-                      <i class="bi bi-pen"></i> {{ doc.signer }}
-                    </span>
-                    <span class="meta-item">
-                      <i class="bi bi-calendar3"></i> {{ doc.issuedDate }}
-                    </span>
+                    <span><i class="bi bi-bank me-1"></i>{{ doc.agency }}</span>
+                    <span><i class="bi bi-pen me-1"></i>{{ doc.signer }}</span>
+                    <span><i class="bi bi-calendar3 me-1"></i>{{ doc.issuedDate }}</span>
                   </div>
                 </article>
               } @empty {
-                <div class="empty-docs-box text-center py-5 px-3">
-                  <div class="empty-orb mx-auto mb-3">
-                    <i class="bi bi-journal-x"></i>
-                  </div>
-                  <h5 class="fw-bold text-dark mb-2">Không tìm thấy văn bản phù hợp</h5>
-                  <p class="text-muted small mb-3">Hãy thử từ khóa khác hoặc xóa bộ lọc hiện tại để xem toàn bộ kho dữ liệu.</p>
+                <div class="text-center py-5">
+                  <p class="text-muted mb-3">Không tìm thấy văn bản phù hợp với điều kiện lọc.</p>
                   <button type="button" class="jh-btn-secondary" (click)="resetFilters()">
                     Đặt lại bộ lọc
                   </button>
@@ -552,7 +566,6 @@
               }
             </div>
 
-            <!-- Pagination -->
             @if (totalPages > 1) {
               <div class="pagination-bar d-flex flex-wrap align-items-center justify-content-center gap-2 mt-4 pt-2">
                 <button
@@ -560,7 +573,7 @@
                   class="btn-pagination-nav"
                   [disabled]="currentPage === 1"
                   (click)="setPage(currentPage - 1)">
-                  <i class="bi bi-chevron-left me-1"></i>Trước
+                  Trước
                 </button>
 
                 @for (page of pageNumbers; track page) {
@@ -578,94 +591,45 @@
                   class="btn-pagination-nav"
                   [disabled]="currentPage === totalPages"
                   (click)="setPage(currentPage + 1)">
-                  Sau<i class="bi bi-chevron-right ms-1"></i>
+                  Sau
                 </button>
               </div>
             }
-          </section>
+          </div>
         </div>
 
-        <!-- RIGHT COLUMN: Smart Sidebar -->
         <div class="col-lg-4">
-          <aside class="sidebar-wrapper d-flex flex-column gap-4">
-
-            <!-- Card 1: Trung tâm Tương tác nhanh AI & Cộng đồng -->
-            <div class="sidebar-luxury-card quick-hub-card p-4">
-              <div class="d-flex align-items-center gap-2 mb-2">
-                <i class="bi bi-lightning-charge-fill text-warning fs-5"></i>
-                <h3 class="sidebar-card-title mb-0">Trợ giúp Pháp lý Tức thì</h3>
-              </div>
-              <p class="text-muted small mb-3">
-                Chọn công cụ phù hợp nhất với nhu cầu tra cứu hoặc tư vấn của bạn.
-              </p>
-
+          <aside class="d-flex flex-column gap-4">
+            <div class="ivo-panel-card p-4" jhScrollReveal [revealDelay]="60">
+              <h3 class="sidebar-card-title mb-3">Tác vụ Nhanh</h3>
               <div class="d-flex flex-column gap-2">
-                <button
-                  type="button"
-                  class="btn-hub-action primary"
-                  (click)="handleQuickAction('ai-lawyer')">
-                  <span class="hub-icon"><i class="bi bi-stars"></i></span>
-                  <span class="hub-text">
-                    <strong>Chat với AI Lawyer</strong>
-                    <small>Trích dẫn điều khoản RAG 24/7</small>
-                  </span>
-                  <i class="bi bi-arrow-right ms-auto"></i>
+                <button type="button" class="btn-ivo-side primary" (click)="handleQuickAction('ai-lawyer')">
+                  <span><i class="bi bi-stars me-2"></i>Chat với AI Lawyer</span>
+                  <i class="bi bi-arrow-right"></i>
                 </button>
-
-                <button
-                  type="button"
-                  class="btn-hub-action"
-                  (click)="handleQuickAction('chat-pdf')">
-                  <span class="hub-icon"><i class="bi bi-file-earmark-pdf"></i></span>
-                  <span class="hub-text">
-                    <strong>Phân tích Hợp đồng PDF</strong>
-                    <small>Tóm tắt & hỏi đáp theo trang</small>
-                  </span>
-                  <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                <button type="button" class="btn-ivo-side" (click)="handleQuickAction('chat-pdf')">
+                  <span><i class="bi bi-file-earmark-pdf me-2"></i>Phân tích Hợp đồng PDF</span>
+                  <i class="bi bi-chevron-right"></i>
                 </button>
-
-                <button
-                  type="button"
-                  class="btn-hub-action"
-                  (click)="handleQuickAction('question')">
-                  <span class="hub-icon"><i class="bi bi-chat-left-quote"></i></span>
-                  <span class="hub-text">
-                    <strong>Đặt câu hỏi Diễn đàn</strong>
-                    <small>Nhận giải đáp từ cộng đồng</small>
-                  </span>
-                  <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                <button type="button" class="btn-ivo-side" (click)="handleQuickAction('question')">
+                  <span><i class="bi bi-chat-left-quote me-2"></i>Đặt câu hỏi Diễn đàn</span>
+                  <i class="bi bi-chevron-right"></i>
                 </button>
-
-                <button
-                  type="button"
-                  class="btn-hub-action"
-                  (click)="handleQuickAction('find-lawyer')">
-                  <span class="hub-icon"><i class="bi bi-briefcase"></i></span>
-                  <span class="hub-text">
-                    <strong>Nhắn tin với Luật sư</strong>
-                    <small>Tư vấn chuyên sâu 1-1</small>
-                  </span>
-                  <i class="bi bi-chevron-right ms-auto text-muted"></i>
+                <button type="button" class="btn-ivo-side" (click)="handleQuickAction('find-lawyer')">
+                  <span><i class="bi bi-briefcase me-2"></i>Nhắn tin Luật sư 1-1</span>
+                  <i class="bi bi-chevron-right"></i>
                 </button>
               </div>
             </div>
 
-            <!-- Card 2: Cơ quan ban hành phổ biến -->
-            <div class="sidebar-luxury-card p-4">
-              <div class="d-flex align-items-center justify-content-between mb-3">
-                <div class="d-flex align-items-center gap-2">
-                  <i class="bi bi-bank2 text-emerald fs-5"></i>
-                  <h3 class="sidebar-card-title mb-0">Cơ quan ban hành</h3>
-                </div>
-                <span class="mini-count-pill">Top 5</span>
-              </div>
-
-              <div class="agencies-list d-flex flex-column gap-3">
+            <div class="ivo-panel-card p-4" jhScrollReveal [revealDelay]="120">
+              <h3 class="sidebar-card-title mb-3">Cơ quan ban hành phổ biến</h3>
+              <div class="d-flex flex-column gap-3">
                 @for (agency of popularAgencies; track agency.id) {
                   <div class="agency-item" (click)="filterByAgency(agency)" role="button" tabindex="0">
                     <div class="d-flex align-items-center justify-content-between mb-1">
                       <span class="agency-name">{{ agency.name }}</span>
-                      <span class="agency-badge jh-mono">{{ agency.count }}</span>
+                      <span class="agency-count jh-mono">{{ agency.count }}</span>
                     </div>
                     <div class="progress agency-progress">
                       <div class="progress-bar" [style.width.%]="agency.percent"></div>
@@ -675,14 +639,9 @@
               </div>
             </div>
 
-            <!-- Card 3: Loại văn bản phổ biến -->
-            <div class="sidebar-luxury-card p-4">
-              <div class="d-flex align-items-center gap-2 mb-3">
-                <i class="bi bi-layers text-emerald fs-5"></i>
-                <h3 class="sidebar-card-title mb-0">Phân loại Văn bản</h3>
-              </div>
-
-              <div class="doc-types-list d-flex flex-column gap-2">
+            <div class="ivo-panel-card p-4" jhScrollReveal [revealDelay]="180">
+              <h3 class="sidebar-card-title mb-3">Loại văn bản</h3>
+              <div class="d-flex flex-column gap-2">
                 @for (type of popularDocTypes; track type.name) {
                   <div
                     class="doc-type-item d-flex align-items-center justify-content-between p-2 px-3"
@@ -690,29 +649,22 @@
                     (click)="filterByDocTypeSummary(type)"
                     role="button"
                     tabindex="0">
-                    <div class="d-flex align-items-center gap-2">
-                      <i [class]="type.icon + ' type-icon'"></i>
-                      <span class="type-name">{{ type.name }}</span>
-                    </div>
-                    <div class="d-flex align-items-center gap-2">
-                      <span class="type-count-badge jh-mono">{{ type.count }}</span>
-                      <i class="bi bi-chevron-right text-muted small"></i>
-                    </div>
+                    <span class="type-name"><i [class]="type.icon + ' me-2'"></i>{{ type.name }}</span>
+                    <span class="type-count jh-mono">{{ type.count }}</span>
                   </div>
                 }
               </div>
             </div>
-
           </aside>
         </div>
       </div>
     </div>
-  </main>
+  </section>
 
   <!-- Modal Xem Chi Tiết Văn Bản Pháp Luật -->
   <lib-modal-custom
     [isOpen]="isDetailModalOpen"
-    [title]="selectedDoc?.code ? (selectedDoc?.code + ' — Hồ sơ Văn bản Pháp luật') : 'Chi tiết văn bản'"
+    [title]="selectedDoc?.code ? (selectedDoc?.code + ' — Chi tiết văn bản') : 'Chi tiết văn bản'"
     size="lg"
     [showFooter]="true"
     (closeDialog)="closeDetailModal()">
@@ -721,12 +673,12 @@
         <div class="d-flex align-items-center flex-wrap gap-2 mb-3">
           <tellerapp-badge [color]="selectedDoc.typeBadgeColor">{{ selectedDoc.type }}</tellerapp-badge>
           <span class="doc-code-chip jh-mono">{{ selectedDoc.code }}</span>
-          <span class="doc-status-chip"><span class="dot"></span>{{ selectedDoc.status }}</span>
+          <span class="doc-status-chip">{{ selectedDoc.status }}</span>
         </div>
 
         <h5 class="fw-bold mb-3 text-dark" style="line-height: 1.45;">{{ selectedDoc.title }}</h5>
 
-        <div class="row g-2 mb-3 p-3 rounded-3 border bg-light text-muted small">
+        <div class="row g-2 mb-3 p-3 rounded border bg-light text-muted small">
           <div class="col-md-4">
             <span class="fw-semibold text-dark d-block">Cơ quan ban hành</span>
             {{ selectedDoc.agency }}
@@ -741,10 +693,10 @@
           </div>
         </div>
 
-        <h6 class="fw-bold mb-2 text-dark">Toàn văn nội dung đã số hóa:</h6>
+        <h6 class="fw-bold mb-2 text-dark">Nội dung chi tiết:</h6>
         <div
-          class="doc-full-content p-3 p-md-4 bg-white border rounded-3"
-          style="max-height: 390px; overflow-y: auto; white-space: pre-wrap; font-size: 0.92rem; line-height: 1.7; color: #1e293b;">
+          class="doc-full-content p-3 bg-white border rounded"
+          style="max-height: 380px; overflow-y: auto; white-space: pre-wrap; font-size: 0.91rem; line-height: 1.68; color: #262721;">
           {{ selectedDoc.cleanedContent || selectedDoc.excerpt }}
         </div>
       </div>

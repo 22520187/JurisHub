@@ -3,55 +3,44 @@
   width: 100%;
 }
 
-$emerald-900: #05443e;
-$emerald-800: #065f56;
-$emerald-50: #ecfdf5;
-$ink-950: #09101d;
-$ink-500: #64748b;
+$olive: #576e2c;
+$olive-dark: #485b24;
+$parchment: #faf9f5;
+$stone-light: #f2f0e8;
+$ink: #1c1d18;
+$ink-muted: #5f6056;
 
 .message-page-wrapper {
-  background:
-    radial-gradient(650px circle at 10% 0%, rgba(16, 185, 129, 0.07), transparent 60%),
-    var(--jh-bg-pearl);
-  min-height: calc(100vh - 74px);
-  color: $ink-950;
+  background-color: $parchment;
+  min-height: calc(100vh - 70px);
+  color: $ink;
 }
 
 .message-container {
-  max-width: 1240px;
+  max-width: 1220px;
   margin: 0 auto;
 }
 
 .page-title {
-  font-size: 2rem;
-  font-weight: 800;
-  color: $ink-950;
-  letter-spacing: -0.03em;
-}
-
-.page-subtitle {
-  font-size: 0.95rem;
+  font-family: var(--jh-font-serif);
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: $ink;
+  letter-spacing: -0.025em;
 }
 
 .conversations-card,
 .chat-window-card {
   background-color: #ffffff;
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  border-radius: 24px;
-  box-shadow: 0 14px 36px -16px rgba(9, 16, 29, 0.06);
-  height: calc(100vh - 220px);
-  min-height: 560px;
+  border: 1px solid rgba(28, 29, 24, 0.1);
+  border-radius: 12px;
+  height: calc(100vh - 210px);
+  min-height: 550px;
 }
 
 .conversations-card {
   display: flex;
   flex-direction: column;
-
-  .card-title {
-    color: $ink-950;
-    font-size: 1.05rem;
-    font-weight: 800;
-  }
 }
 
 .search-input-wrapper {
@@ -60,25 +49,20 @@ $ink-500: #64748b;
     left: 14px;
     top: 50%;
     transform: translateY(-50%);
-    color: #94a3b8;
-    font-size: 0.9rem;
-    pointer-events: none;
+    color: #93948a;
   }
 
   .message-search-input {
     padding-left: 38px;
-    border-radius: 12px;
-    border: 1px solid rgba(15, 23, 42, 0.1);
-    font-size: 0.88rem;
-    height: 42px;
-    background-color: #fafbfd;
-    transition: all 0.2s ease;
+    border-radius: 7px;
+    border: 1px solid rgba(28, 29, 24, 0.12);
+    height: 40px;
+    background-color: $parchment;
 
     &:focus {
       background-color: #ffffff;
-      border-color: $emerald-800;
-      box-shadow: 0 0 0 3px rgba(6, 95, 86, 0.1);
-      outline: none;
+      border-color: $olive;
+      box-shadow: 0 0 0 3px rgba(87, 110, 44, 0.12);
     }
   }
 }
@@ -86,93 +70,59 @@ $ink-500: #64748b;
 .conversations-list-container {
   overflow-y: auto;
   flex-grow: 1;
-  padding-right: 4px;
 }
 
 .conversation-item {
   cursor: pointer;
-  transition: all 0.18s ease;
-  border-radius: 14px !important;
+  border-radius: 8px !important;
   border: 1px solid transparent;
 
   &:hover {
-    background-color: #f5f8fa;
+    background-color: $stone-light;
   }
 
   &.active {
-    background-color: $emerald-50;
-    border-color: rgba(6, 95, 86, 0.24);
+    background-color: #eef4e1;
+    border-color: rgba(87, 110, 44, 0.25);
   }
 }
 
 .conv-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, $emerald-800, $emerald-900);
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: $olive;
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
   font-size: 14px;
-  box-shadow: 0 4px 10px rgba(6, 95, 86, 0.2);
 
   .online-dot {
     position: absolute;
-    bottom: -1px;
-    right: -1px;
-    width: 11px;
-    height: 11px;
-    background-color: #10b981;
+    bottom: -2px;
+    right: -2px;
+    width: 10px;
+    height: 10px;
+    background-color: #22c55e;
     border: 2px solid #ffffff;
     border-radius: 50%;
   }
 }
 
-.conv-name {
-  font-size: 0.92rem;
-  color: $ink-950;
-}
-
-.conv-time {
-  font-size: 0.74rem;
-}
-
-.conv-last-msg {
-  font-size: 0.82rem;
-}
-
 .chat-window-card {
   overflow: hidden;
-  position: relative;
-}
-
-.empty-chat-pane {
-  background:
-    radial-gradient(400px circle at 50% 45%, rgba(236, 253, 245, 0.65), transparent 70%),
-    #ffffff;
-
-  .empty-chat-title {
-    color: $ink-950;
-    font-size: 1.2rem;
-  }
-
-  .empty-chat-desc {
-    color: $ink-500;
-    font-size: 0.9rem;
-    max-width: 340px;
-  }
 }
 
 .chat-thread-header {
-  background-color: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
-  min-height: 70px;
+  background-color: #ffffff;
+  border-bottom: 1px solid rgba(28, 29, 24, 0.08) !important;
+  min-height: 68px;
 }
 
 .chat-thread-messages {
-  background-color: #fafbfd;
+  background-color: $parchment;
   overflow-y: auto;
   flex-grow: 1;
 
@@ -183,15 +133,8 @@ $ink-500: #64748b;
       justify-content: flex-end;
 
       .message-bubble {
-        background: linear-gradient(135deg, $emerald-800, $emerald-900);
+        background-color: $olive;
         color: #ffffff;
-        border-bottom-right-radius: 4px;
-        box-shadow: 0 8px 20px -8px rgba(6, 95, 86, 0.35);
-
-        .message-timestamp {
-          color: rgba(255, 255, 255, 0.75);
-          text-align: right;
-        }
       }
     }
 
@@ -200,33 +143,20 @@ $ink-500: #64748b;
 
       .message-bubble {
         background-color: #ffffff;
-        border: 1px solid rgba(15, 23, 42, 0.08);
-        color: #1e293b;
-        border-bottom-left-radius: 4px;
-        box-shadow: 0 4px 12px rgba(9, 16, 29, 0.04);
-
-        .message-timestamp {
-          color: #94a3b8;
-          text-align: left;
-        }
+        border: 1px solid rgba(28, 29, 24, 0.1);
+        color: $ink;
       }
     }
   }
 
   .message-bubble {
     max-width: 72%;
-    border-radius: 16px;
-    padding: 11px 16px;
-
-    .message-text {
-      font-size: 0.93rem;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    border-radius: 10px;
+    padding: 10px 15px;
 
     .message-timestamp {
       font-size: 0.7rem;
+      opacity: 0.75;
       display: block;
     }
   }
@@ -234,86 +164,53 @@ $ink-500: #64748b;
 
 .chat-thread-footer {
   background-color: #ffffff;
-  border-top: 1px solid rgba(15, 23, 42, 0.07) !important;
-  min-height: 70px;
+  border-top: 1px solid rgba(28, 29, 24, 0.08) !important;
 
   .chat-input {
-    border-radius: 12px;
-    border: 1px solid rgba(15, 23, 42, 0.11);
-    height: 44px;
-    font-size: 0.92rem;
-    padding-left: 16px;
-    background: #fafbfd;
+    border-radius: 7px;
+    border: 1px solid rgba(28, 29, 24, 0.14);
+    height: 42px;
+    background: $parchment;
 
     &:focus {
       background: #ffffff;
-      border-color: $emerald-800;
-      box-shadow: 0 0 0 3px rgba(6, 95, 86, 0.1);
-      outline: none;
+      border-color: $olive;
+      box-shadow: 0 0 0 3px rgba(87, 110, 44, 0.12);
     }
   }
 
   .btn-send-message {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, $emerald-800, $emerald-900);
+    width: 42px;
+    height: 42px;
+    border-radius: 7px;
+    background-color: $olive;
     color: #ffffff;
     border: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
     cursor: pointer;
-    box-shadow: 0 6px 14px rgba(6, 95, 86, 0.25);
 
     &:hover:not(:disabled) {
-      background: #0b7a6e;
-      transform: translateY(-1px);
-    }
-
-    &:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-      box-shadow: none;
+      background-color: $olive-dark;
     }
   }
 }
 
 .filter-pill {
-  background-color: #fafbfd;
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  border-radius: 999px;
-  padding: 6px 16px;
+  background-color: $parchment;
+  border: 1px solid rgba(28, 29, 24, 0.12);
+  border-radius: 6px;
+  padding: 5px 14px;
   font-size: 0.84rem;
   font-weight: 600;
-  color: #475569;
+  color: $ink-muted;
   cursor: pointer;
 
   &.active {
-    background: linear-gradient(135deg, $emerald-800, $emerald-900);
+    background-color: $olive;
     color: #ffffff;
-    border-color: $emerald-800;
-  }
-}
-
-.contacts-list {
-  max-height: 250px;
-  overflow-y: auto;
-  padding-right: 4px;
-
-  .contact-item {
-    transition: all 0.18s ease;
-    border: 1px solid rgba(15, 23, 42, 0.08);
-
-    &:hover {
-      background-color: #fafbfd;
-    }
-
-    &.selected {
-      background-color: $emerald-50;
-      border-color: $emerald-800 !important;
-    }
+    border-color: $olive;
   }
 }
 

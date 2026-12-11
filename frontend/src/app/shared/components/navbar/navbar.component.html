@@ -1,84 +1,73 @@
 <header class="main-navbar" [class.scrolled]="isScrolled">
-  <div class="container navbar-inner d-flex align-items-center justify-content-between">
+  <div class="ivo-container navbar-inner d-flex align-items-center justify-content-between">
 
-    <!-- Brand Emblem & Wordmark -->
+    <!-- Brand Logo (Ivo.ai minimal geometric emblem + editorial serif wordmark) -->
     <a routerLink="/" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" (click)="closeMobileMenu()">
-      <div class="brand-emblem-3d" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2L14.8 4.8L12 7.6L9.2 4.8L12 2Z" fill="#DFC17B" />
-          <path d="M12 7.6V20.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
-          <path d="M4.5 9.5H19.5" stroke="#DFC17B" stroke-width="1.7" stroke-linecap="round" />
-          <path d="M4.5 9.5L2.5 15.2C2.5 16.6 3.6 17.5 4.8 17.5C6 17.5 7.1 16.6 7.1 15.2L5.1 9.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" />
-          <path d="M18.9 9.5L16.9 15.2C16.9 16.6 18 17.5 19.2 17.5C20.4 17.5 21.5 16.6 21.5 15.2L19.5 9.5" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" />
-          <path d="M8.5 20.5H15.5" stroke="#DFC17B" stroke-width="1.8" stroke-linecap="round" />
+      <div class="brand-emblem" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect>
+          <path d="M12 4.5v15"></path>
+          <path d="M7.5 10h2.5"></path>
+          <path d="M14 14h2.5"></path>
+          <path d="M7.5 14h2"></path>
         </svg>
       </div>
-      <div class="brand-text-wrap d-flex align-items-center gap-2">
-        <span class="brand-title">Juris<span class="brand-accent">Hub</span></span>
-        <span class="brand-ai-tag d-none d-sm-inline-flex">AI 2.0</span>
-      </div>
+      <span class="brand-title">JurisHub</span>
     </a>
 
-    <!-- Center Segmented Glass Navigation -->
-    <nav class="navbar-nav-pill d-none d-lg-flex align-items-center gap-1" aria-label="Điều hướng chính">
+    <!-- Clean Editorial Center Navigation -->
+    <nav class="navbar-nav-links d-none d-lg-flex align-items-center gap-4" aria-label="Điều hướng chính">
       <a
         routerLink="/"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
         class="nav-item-link">
-        <i class="bi bi-compass"></i>
-        <span>Khám phá</span>
+        Trang chủ
       </a>
       <a routerLink="/chat" routerLinkActive="active" class="nav-item-link">
-        <i class="bi bi-stars nav-star-icon"></i>
-        <span>Trợ lý AI</span>
+        Trợ lý AI
       </a>
       <a routerLink="/chat-pdf" routerLinkActive="active" class="nav-item-link">
-        <i class="bi bi-file-earmark-richtext"></i>
-        <span>Phân tích PDF</span>
+        Phân tích PDF
       </a>
       <a routerLink="/forum" routerLinkActive="active" class="nav-item-link">
-        <i class="bi bi-chat-square-quote"></i>
-        <span>Diễn đàn</span>
+        Diễn đàn
       </a>
       <a routerLink="/message" routerLinkActive="active" class="nav-item-link">
-        <i class="bi bi-people"></i>
-        <span>Kết nối Luật sư</span>
+        Luật sư 1-1
       </a>
     </nav>
 
-    <!-- Right Actions -->
-    <div class="navbar-actions d-flex align-items-center gap-2 gap-sm-3">
+    <!-- Right Rectangular Olive & Stone Buttons (Matching Ivo.ai) -->
+    <div class="navbar-actions d-flex align-items-center gap-2">
       @if (!authService.isLoggedIn()) {
         <div class="d-none d-sm-flex align-items-center gap-2">
-          <button type="button" class="btn-nav-ghost" (click)="navigateToLogin()">
-            Đăng nhập
+          <button type="button" class="btn-ivo-olive" (click)="navigateToRegister()">
+            Dùng thử miễn phí
           </button>
-          <button type="button" class="btn-nav-emerald" (click)="navigateToRegister()">
-            <span>Bắt đầu miễn phí</span>
-            <i class="bi bi-arrow-up-right"></i>
+          <button type="button" class="btn-ivo-stone" (click)="navigateToLogin()">
+            Đăng nhập
           </button>
         </div>
       } @else {
         <div class="d-flex align-items-center gap-2">
           <button
             type="button"
-            class="btn-nav-quick-ai d-none d-md-inline-flex align-items-center gap-2"
+            class="btn-ivo-olive d-none d-md-inline-flex align-items-center gap-2"
             (click)="onNavigate('/chat')">
-            <span class="live-ai-dot"></span>
-            <span>Hỏi AI ngay</span>
+            <span>Hỏi Trợ lý AI</span>
           </button>
 
           <button
             type="button"
             class="btn-icon-nav position-relative"
             aria-label="Tin nhắn"
-            title="Tin nhắn trực tiếp"
+            title="Tin nhắn Luật sư"
             (click)="onNavigate('/message')">
             <i class="bi bi-chat-dots"></i>
           </button>
 
-          <!-- User Avatar & Glass Dropdown -->
+          <!-- User Avatar & Editorial Dropdown -->
           <div class="user-avatar-wrapper position-relative">
             <button
               type="button"
@@ -103,7 +92,7 @@
                     <div class="user-display-name text-truncate">
                       {{ authService.currentUser()?.name || 'Thành viên JurisHub' }}
                     </div>
-                    <span class="role-mini-pill">{{ isAdmin ? 'Admin' : 'Verified' }}</span>
+                    <span class="role-mini-pill">{{ isAdmin ? 'Admin' : 'Member' }}</span>
                   </div>
                   <div class="user-display-email text-truncate">
                     {{ authService.currentUser()?.email || 'member@jurishub.vn' }}
@@ -114,20 +103,20 @@
 
                 @if (isAdmin) {
                   <button type="button" class="dropdown-menu-item admin-item" (click)="onNavigate('/admin/dashboard')">
-                    <i class="bi bi-shield-lock-fill item-icon"></i>
-                    <span class="item-label fw-semibold">Trung tâm Quản trị</span>
+                    <i class="bi bi-shield-lock item-icon"></i>
+                    <span class="item-label fw-semibold">Trang quản trị (Admin)</span>
                   </button>
                   <div class="dropdown-divider"></div>
                 }
 
                 <button type="button" class="dropdown-menu-item" (click)="onNavigate('/profile')">
-                  <i class="bi bi-person-badge item-icon"></i>
+                  <i class="bi bi-person item-icon"></i>
                   <span class="item-label">Hồ sơ cá nhân</span>
                 </button>
 
                 <button type="button" class="dropdown-menu-item" (click)="onNavigate('/post')">
-                  <i class="bi bi-journal-bookmark item-icon"></i>
-                  <span class="item-label">Bài viết & Đã lưu</span>
+                  <i class="bi bi-journal-text item-icon"></i>
+                  <span class="item-label">Bài viết của tôi</span>
                 </button>
 
                 <button type="button" class="dropdown-menu-item" (click)="onNavigate('/message')">
@@ -158,35 +147,20 @@
     </div>
   </div>
 
-  <!-- Mobile Responsive Glass Drawer -->
+  <!-- Mobile Drawer -->
   @if (isMobileMenuOpen) {
     <div class="mobile-nav-drawer d-lg-none">
-      <div class="container py-3 d-flex flex-column gap-2">
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="mobile-nav-link" (click)="closeMobileMenu()">
-          <i class="bi bi-compass"></i>
-          <span>Khám phá & Tra cứu Luật</span>
-        </a>
-        <a routerLink="/chat" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">
-          <i class="bi bi-stars"></i>
-          <span>Trợ lý Pháp lý AI (RAG)</span>
-        </a>
-        <a routerLink="/chat-pdf" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">
-          <i class="bi bi-file-earmark-richtext"></i>
-          <span>Phân tích Hợp đồng PDF</span>
-        </a>
-        <a routerLink="/forum" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">
-          <i class="bi bi-chat-square-quote"></i>
-          <span>Diễn đàn Pháp luật</span>
-        </a>
-        <a routerLink="/message" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">
-          <i class="bi bi-people"></i>
-          <span>Kết nối Luật sư 1-1</span>
-        </a>
+      <div class="ivo-container py-3 d-flex flex-column gap-2">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="mobile-nav-link" (click)="closeMobileMenu()">Trang chủ</a>
+        <a routerLink="/chat" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Trợ lý Pháp lý AI</a>
+        <a routerLink="/chat-pdf" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Phân tích Hợp đồng PDF</a>
+        <a routerLink="/forum" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Diễn đàn Pháp luật</a>
+        <a routerLink="/message" routerLinkActive="active" class="mobile-nav-link" (click)="closeMobileMenu()">Kết nối Luật sư 1-1</a>
 
         @if (!authService.isLoggedIn()) {
           <div class="d-flex gap-2 pt-2 mt-1 border-top">
-            <button type="button" class="btn-nav-ghost flex-grow-1" (click)="navigateToLogin()">Đăng nhập</button>
-            <button type="button" class="btn-nav-emerald flex-grow-1 justify-content-center" (click)="navigateToRegister()">Đăng ký</button>
+            <button type="button" class="btn-ivo-stone flex-grow-1" (click)="navigateToLogin()">Đăng nhập</button>
+            <button type="button" class="btn-ivo-olive flex-grow-1" (click)="navigateToRegister()">Dùng thử miễn phí</button>
           </div>
         }
       </div>

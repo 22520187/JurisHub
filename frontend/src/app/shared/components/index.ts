@@ -18,3 +18,4 @@ export * from './navbar/navbar.component';
 export * from './footer/footer.component';
 export * from './legal-3d-scene/legal-3d-scene.component';
 export * from '../directives/tilt-3d.directive';
+export * from '../directives/scroll-reveal.directive';

@@ -1,119 +1,93 @@
 <footer class="main-footer">
-  <div class="container">
-
-    <!-- Editorial Pre-Footer CTA Card (Light Pearl + Emerald/Gold Glass) -->
-    <div class="footer-cta-banner p-4 p-lg-5 mb-5">
-      <div class="row align-items-center g-4">
-        <div class="col-lg-7">
-          <div class="jh-eyebrow-pill mb-3">
-            <span class="eyebrow-dot"></span>
-            <span>Trải nghiệm Pháp lý AI Thế hệ mới</span>
+  <!-- BOTANICAL ARTWORK CTA BANNER (Matching Ivo.ai Screenshot 7) -->
+  <div class="footer-artwork-zone">
+    <div class="ivo-stage-container">
+      <div class="botanical-banner-box position-relative overflow-hidden">
+        <div class="botanical-bg-layer"></div>
+        <div class="botanical-cta-card p-4 p-md-5 position-relative z-2">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <h2 class="cta-serif-title mb-0">
+                Khám phá những gì JurisHub<br />có thể hỗ trợ cho bạn
+              </h2>
+            </div>
+            <div class="col-lg-6">
+              <p class="cta-subtext mb-3">
+                Tìm hiểu vì sao JurisHub là trợ lý pháp lý AI và mạng lưới kết nối luật sư toàn diện cho cá nhân và doanh nghiệp tại Việt Nam.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <a routerLink="/chat" class="jh-btn-primary">Trò chuyện cùng AI</a>
+                <a routerLink="/chat-pdf" class="jh-btn-secondary">Phân tích Hợp đồng PDF</a>
+              </div>
+            </div>
           </div>
-          <h3 class="cta-heading mb-2">
-            Giải quyết câu hỏi pháp lý & rà soát hợp đồng <span class="jh-serif-accent cta-serif">chỉ trong vài giây</span>.
-          </h3>
-          <p class="cta-desc mb-0">
-            Kết hợp kho dữ liệu văn bản pháp luật Việt Nam chuẩn xác, công nghệ RAG trích dẫn điều khoản và mạng lưới luật sư tư vấn trực tiếp.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARM STONE FOOTER BASE (Matching Ivo.ai Screenshot 7) -->
+  <div class="footer-stone-base pt-5 pb-4">
+    <div class="ivo-container">
+      <div class="row g-4 pb-5">
+        <div class="col-lg-4">
+          <a routerLink="/" class="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-3">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#576e2c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect>
+              <path d="M12 4.5v15"></path>
+              <path d="M7.5 10h2.5"></path>
+              <path d="M14 14h2.5"></path>
+            </svg>
+            <span class="footer-brand-title">JurisHub</span>
+          </a>
+          <p class="footer-desc mb-3">
+            Nền tảng trí tuệ pháp lý kết hợp AI RAG tra cứu văn bản Việt Nam, đọc hiểu hợp đồng PDF và tư vấn trực tiếp cùng luật sư.
           </p>
         </div>
-        <div class="col-lg-5 d-flex flex-wrap justify-content-lg-end gap-3">
-          <a routerLink="/chat" class="jh-btn-primary">
-            <i class="bi bi-stars"></i>
-            <span>Trò chuyện với AI Lawyer</span>
-          </a>
-          <a routerLink="/chat-pdf" class="jh-btn-secondary">
-            <i class="bi bi-file-earmark-pdf"></i>
-            <span>Phân tích PDF</span>
-          </a>
+
+        <div class="col-6 col-sm-4 col-lg-2 offset-lg-1">
+          <h5 class="footer-col-heading mb-3">Sản phẩm</h5>
+          <ul class="footer-links-list list-unstyled mb-0 d-flex flex-column gap-2">
+            <li><a routerLink="/chat">Trợ lý Pháp lý AI</a></li>
+            <li><a routerLink="/chat-pdf">Phân tích PDF</a></li>
+            <li><a href="#" (click)="$event.preventDefault(); scrollToSection('latest-documents-section')">Kho Văn bản Luật</a></li>
+            <li><a routerLink="/forum">Diễn đàn Cộng đồng</a></li>
+            <li><a routerLink="/message">Kết nối Luật sư 1-1</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-sm-4 col-lg-2">
+          <h5 class="footer-col-heading mb-3">Tài nguyên</h5>
+          <ul class="footer-links-list list-unstyled mb-0 d-flex flex-column gap-2">
+            <li><a routerLink="/forum">Hỏi đáp Pháp luật</a></li>
+            <li><a routerLink="/forum">Luật Doanh nghiệp</a></li>
+            <li><a routerLink="/forum">Luật Lao động</a></li>
+            <li><a routerLink="/forum">Tài chính & Thuế</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-4 col-lg-3">
+          <h5 class="footer-col-heading mb-3">Liên hệ</h5>
+          <ul class="footer-links-list list-unstyled mb-0 d-flex flex-column gap-2">
+            <li><span>Quận 1, TP. Hồ Chí Minh</span></li>
+            <li><span>(028) 3822-8899</span></li>
+            <li><span>contact&#64;jurishub.vn</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar pt-4 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 small">
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" (click)="$event.preventDefault()" class="social-mini" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" (click)="$event.preventDefault()" class="social-mini" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-center gap-4 text-muted-stone">
+          <span>© 2026 JurisHub LegalTech Vietnam. Bảo lưu mọi quyền.</span>
+          <a href="#" (click)="$event.preventDefault()">Bảo mật</a>
+          <a href="#" (click)="$event.preventDefault()">Điều khoản</a>
         </div>
       </div>
     </div>
-
-    <!-- Main Footer Columns -->
-    <div class="row g-4 pb-5">
-      <!-- Column 1: Brand & System Status -->
-      <div class="col-lg-4">
-        <a routerLink="/" class="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none mb-3">
-          <div class="footer-emblem">
-            <i class="bi bi-shield-check"></i>
-          </div>
-          <span class="footer-brand-title">Juris<span>Hub</span></span>
-        </a>
-        <p class="footer-desc mb-4">
-          Nền tảng số hóa dịch vụ tư vấn pháp luật thông minh tại Việt Nam — kết hợp Trí tuệ Nhân tạo (RAG), phân tích tài liệu chuyên sâu và cộng đồng luật sư uy tín.
-        </p>
-
-        <div class="system-status-pill d-inline-flex align-items-center gap-2">
-          <span class="status-dot"></span>
-          <span>Hệ thống AI RAG & Kho Luật 2026 hoạt động ổn định</span>
-        </div>
-      </div>
-
-      <!-- Column 2: Sản phẩm cốt lõi -->
-      <div class="col-6 col-sm-4 col-lg-2 offset-lg-1">
-        <h5 class="footer-col-heading mb-3">Nền tảng</h5>
-        <ul class="footer-links-list list-unstyled mb-0 d-flex flex-column gap-2">
-          <li><a routerLink="/chat">Trợ lý Pháp lý AI</a></li>
-          <li><a routerLink="/chat-pdf">Phân tích Hợp đồng PDF</a></li>
-          <li><a href="#" (click)="$event.preventDefault(); scrollToSection('latest-documents-section')">Kho Văn bản Luật</a></li>
-          <li><a routerLink="/forum">Diễn đàn Cộng đồng</a></li>
-          <li><a routerLink="/message">Kết nối Luật sư 1-1</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 3: Lĩnh vực trọng tâm -->
-      <div class="col-6 col-sm-4 col-lg-2">
-        <h5 class="footer-col-heading mb-3">Chuyên ngành</h5>
-        <ul class="footer-links-list list-unstyled mb-0 d-flex flex-column gap-2">
-          <li><a routerLink="/forum">Luật Doanh nghiệp</a></li>
-          <li><a routerLink="/forum">Bộ máy Hành chính</a></li>
-          <li><a routerLink="/forum">Tài chính & Thuế</a></li>
-          <li><a routerLink="/forum">Đất đai & Bất động sản</a></li>
-          <li><a routerLink="/forum">Lao động & Hợp đồng</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 4: Liên hệ -->
-      <div class="col-sm-4 col-lg-3">
-        <h5 class="footer-col-heading mb-3">Liên hệ & Hỗ trợ</h5>
-        <ul class="footer-contact-list list-unstyled mb-3 d-flex flex-column gap-2">
-          <li class="d-flex align-items-start gap-2">
-            <i class="bi bi-geo-alt"></i>
-            <span>Tòa nhà Pháp lý Số, Quận 1, TP. Hồ Chí Minh</span>
-          </li>
-          <li class="d-flex align-items-center gap-2">
-            <i class="bi bi-telephone"></i>
-            <span>(028) 3822-8899</span>
-          </li>
-          <li class="d-flex align-items-center gap-2">
-            <i class="bi bi-envelope"></i>
-            <span>contact&#64;jurishub.vn</span>
-          </li>
-        </ul>
-
-        <div class="d-flex align-items-center gap-2">
-          <a href="#" (click)="$event.preventDefault()" class="social-circle-btn" aria-label="Facebook">
-            <i class="bi bi-facebook"></i>
-          </a>
-          <a href="#" (click)="$event.preventDefault()" class="social-circle-btn" aria-label="LinkedIn">
-            <i class="bi bi-linkedin"></i>
-          </a>
-          <a href="#" (click)="$event.preventDefault()" class="social-circle-btn" aria-label="YouTube">
-            <i class="bi bi-youtube"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom Legal Bar -->
-    <div class="footer-bottom-bar py-4 d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 small">
-      <div>© 2026 JurisHub LegalTech Vietnam. Bảo lưu mọi quyền.</div>
-      <div class="d-flex align-items-center gap-4">
-        <a href="#" (click)="$event.preventDefault()">Điều khoản sử dụng</a>
-        <a href="#" (click)="$event.preventDefault()">Bảo mật dữ liệu</a>
-        <a href="#" (click)="$event.preventDefault()">Tiêu chuẩn AI</a>
-      </div>
-    </div>
-
   </div>
 </footer>
